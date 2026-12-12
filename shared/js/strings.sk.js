@@ -11,5 +11,7 @@ LAB.addStrings("sk", {
   allChapters: "← Všetky kapitoly",
   tocLead: "Interaktívny sprievodca myšlienkami, ktoré stoja za dátovou pipeline. Každá kapitola má jeden mentálny model a prvky, ktoré môžete skúšať a rozbíjať. Práca s nástrojmi prichádza v laboratóriách.",
   statusReady: "Hotovo",
+  quizReset: "Vynulovať odpovede",
+  statusOptional: "Voliteľné",
   statusPlanned: "Plánované"
 });

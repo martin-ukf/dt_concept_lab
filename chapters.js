@@ -1,6 +1,6 @@
 /* Chapter manifest. The ORDER of this array is the chapter order: numbers on the contents page are
    computed from it, so reordering or renumbering means moving an entry, nothing else.
-   status: "ready" (page exists) or "planned". Slovak text is provisional, see docs/glossary.md. */
+   status: "ready" (page exists), "planned" (will be built) or "optional" (only if the lectures cover it). Slovak text is provisional, see docs/glossary.md. */
 window.LAB_PARTS = [
   {id:"A", en:"Seeing data differently",            sk:"Pohľad na dáta"},
   {id:"B", en:"Architecture of the pipeline",       sk:"Architektúra pipeline"},
@@ -37,9 +37,18 @@ window.LAB_CHAPTERS = [
   {slug:"next-batch", part:"E", status:"ready",
    title:{en:"The next batch arrives", sk:"Prichádza ďalšia dávka"},
    model:{en:"Every incoming record is new, changed, a duplicate, or late.", sk:"Každý prichádzajúci záznam je nový, zmenený, duplikát alebo oneskorený."}},
+  {slug:"incremental-cdc", part:"E", status:"planned",
+   title:{en:"Incremental loading and change capture", sk:"Prírastkové načítanie a zachytávanie zmien"},
+   model:{en:"A pipeline can only load what it can recognise as changed, so the way the source reports change decides what you can trust.", sk:"Pipeline môže načítať iba to, čo vie rozpoznať ako zmenené, preto spôsob, akým zdroj hlási zmeny, určuje, čomu možno veriť."}},
   {slug:"idempotency", part:"E", status:"ready",
    title:{en:"Idempotency and restart", sk:"Idempotencia a reštart"},
    model:{en:"Running a step twice must give the same result as running it once.", sk:"Dvojité spustenie kroku musí dať rovnaký výsledok ako jedno."}},
+  {slug:"orchestration-backfill", part:"E", status:"planned",
+   title:{en:"Orchestration and backfill", sk:"Orchestrácia a spätné dopočítanie (backfill)"},
+   model:{en:"A schedule is a dependency graph over time: every run must be safe to retry, and a backfill is just many reruns.", sk:"Plán behov je graf závislostí v čase: každý beh musí byť bezpečné zopakovať a backfill je len veľa opakovaní."}},
+  {slug:"batch-streaming", part:"E", status:"planned",
+   title:{en:"Batch, micro-batch and streaming", sk:"Dávkové, mikrodávkové a streamové spracovanie"},
+   model:{en:"Lower latency costs complexity: the question is how stale an answer may be, and which time the data is ordered by.", sk:"Nižšia latencia stojí zložitosť: otázka znie, ako zastaraná smie byť odpoveď a podľa ktorého času sú údaje usporiadané."}},
   {slug:"serving-performance", part:"F", status:"planned",
    title:{en:"Serving and speed", sk:"Obsluha dát a rýchlosť"},
    model:{en:"You pay for an answer when you ask the question, or in advance.", sk:"Za odpoveď zaplatíte, keď sa pýtate, alebo vopred."}},
@@ -48,5 +57,17 @@ window.LAB_CHAPTERS = [
    model:{en:"Star, snowflake, wide table, Data Vault, Data Mesh and feature tables solve problems at different levels.", sk:"Hviezda, snehová vločka, široká tabuľka, Data Vault, Data Mesh a feature tabuľky riešia problémy na rôznych úrovniach."}},
   {slug:"lineage", part:"F", status:"planned",
    title:{en:"Lineage", sk:"Pôvod dát (lineage)"},
-   model:{en:"Lineage answers what a number depends on and what depends on it.", sk:"Lineage odpovedá na to, od čoho číslo závisí a čo závisí od neho."}}
+   model:{en:"Lineage answers what a number depends on and what depends on it.", sk:"Lineage odpovedá na to, od čoho číslo závisí a čo závisí od neho."}},
+  {slug:"semantic-layer", part:"F", status:"optional",
+   title:{en:"Semantic layer and metric definitions", sk:"Sémantická vrstva a definície metrík"},
+   model:{en:"A metric is a definition, not a query: define it once so every report shows the same number.", sk:"Metrika je definícia, nie dopyt: definujte ju raz, aby každý report ukázal rovnaké číslo."}},
+  {slug:"observability", part:"F", status:"optional",
+   title:{en:"Observability and freshness", sk:"Pozorovateľnosť a aktuálnosť dát"},
+   model:{en:"Tests check the claims you thought of; monitoring notices what you did not: late, missing or oddly sized data.", sk:"Testy overujú tvrdenia, na ktoré ste mysleli; monitorovanie si všimne to, na čo ste nemysleli: oneskorené, chýbajúce alebo čudne veľké dáta."}},
+  {slug:"governance", part:"F", status:"optional",
+   title:{en:"Governance and personal data", sk:"Správa dát a osobné údaje"},
+   model:{en:"Every column has an owner, a sensitivity and a lifetime, and the pipeline must respect them.", sk:"Každý stĺpec má vlastníka, citlivosť a životnosť a pipeline ich musí rešpektovať."}},
+  {slug:"file-formats-partitioning", part:"F", status:"optional",
+   title:{en:"File formats and partitioning", sk:"Formáty súborov a partície"},
+   model:{en:"How data is laid out in files decides how much a query must read: columns and partitions let it skip what it does not need.", sk:"Rozloženie dát v súboroch určuje, koľko musí dopyt prečítať: stĺpce a partície mu umožnia preskočiť, čo nepotrebuje."}}
 ];

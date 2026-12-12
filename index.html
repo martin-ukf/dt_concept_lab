@@ -51,8 +51,9 @@ LAB.start(() => {
     const cards = chs.map(c => {
       n++;
       const ready = c.status === "ready";
+      const stKey = {ready: "statusReady", planned: "statusPlanned", optional: "statusOptional"}[c.status] || "statusPlanned";
       const inner = "<span class='n'>" + n + "</span><span><b>" + esc(c.title[LAB.lang]) + "</b><p>" + esc(c.model[LAB.lang]) + "</p></span>" +
-        "<span class='pill " + (ready ? "c-ok" : "") + "'>" + esc(t(ready ? "statusReady" : "statusPlanned")) + "</span>";
+        "<span class='pill " + (ready ? "c-ok" : "") + "'>" + esc(t(stKey)) + "</span>";
       return ready ? "<a class='ch' href='chapters/" + c.slug + "/index.html'>" + inner + "</a>" : "<div class='ch planned'>" + inner + "</div>";
     }).join("");
     html += "<section class='part'><h2><small>" + esc(t("part")) + " " + p.id + "</small>" + esc(p[LAB.lang]) + "</h2><div class='chs'>" + cards + "</div></section>";

@@ -14,11 +14,24 @@ Scope: the mental models behind the labs. Tool work (dbt CLI, Git, PostgreSQL se
 | D | **Grain, facts and dimensions (`grain-and-star`)** — ready | The grain is "one row per ___". | Pick a grain and see which questions survive; predict row counts; fan-out inflates a fee (naive, DISTINCT, separate table, allocate); sort columns into a star with three dimension types (regular, date used twice, degenerate); natural vs surrogate key when the source reuses a code |
 | D | Remembering history (`history-scd`) | A dimension row is a claim about a period. | Change an attribute; Type 1 vs Type 2 on a timeline |
 | E | **The next batch arrives (`next-batch`)** — ready | Every incoming record is new, changed, a duplicate or late. | Classify records; strategy lab with timeline; schema drift policies |
+| E | Incremental loading and change capture (`incremental-cdc`) | A pipeline can only load what it can recognise as changed. | Change the source (insert, update, hard delete, bulk fix) and see which method catches it: full reload, watermark column, log-based capture |
 | E | **Idempotency and restart (`idempotency`)** — ready | Running a step twice equals running it once. | Kill a run at any step and rerun; append vs upsert vs replace |
+| E | Orchestration and backfill (`orchestration-backfill`) | A schedule is a dependency graph over time; a backfill is many reruns. | Calendar of daily runs; break one job, retry it, fix a rule and backfill a date range; see which runs repeat |
+| E | Batch, micro-batch and streaming (`batch-streaming`) | Lower latency costs complexity; event time is not processing time. | Latency-needs slider; shuffle arrival order and compare counts by event time vs processing time; late events and windows |
 | F | Serving and speed (`serving-performance`) | Pay for an answer at query time or in advance. | Row-count slider, scan vs index, aggregate table freshness |
 | F | Alternative shapes and patterns (`alternative-shapes`) | Star, snowflake, wide table, Vault, Mesh and feature tables solve problems at different levels. | Compare shapes on joins/duplication/maintenance; sort patterns by level of abstraction |
 | F | Lineage (`lineage`) | What does this number depend on, and what depends on it? | Trace a field back; rename a source column and see what breaks |
+| F | *Optional:* Semantic layer and metric definitions (`semantic-layer`) | A metric is a definition, not a query. | The same "revenue" computed five ways; define it once, change the definition, every report follows |
+| F | *Optional:* Observability and freshness (`observability`) | Tests check claims you thought of; monitoring notices what you did not. | Stream of daily loads with late, missing and oddly sized data; set thresholds and see what a test misses and a monitor catches |
+| F | *Optional:* Governance and personal data (`governance`) | Every column has an owner, a sensitivity and a lifetime. | Label columns; pick mask, hash or drop per role; a deletion request travels through the layers |
+| F | *Optional:* File formats and partitioning (`file-formats-partitioning`) | How data is laid out in files decides how much a query must read. | Choose row-based text vs columnar files and a partition key; run a query and see files and bytes read; pick a partition key that does not match the query |
 
 Decisions recorded: ELT and cleaning were merged into one chapter; the former "performance and alternative patterns" chapter was split in two (serving and speed; alternative shapes and patterns). No real PostgreSQL is used anywhere; all pages simulate their data in the browser.
 
 Decisions for `grain-and-star`: key reuse is covered in a short version (history of changing attributes stays in `history-scd`); dimension types discussed here are regular, date (role-playing) and degenerate; snowflake, bridge tables and conformed dimensions stay in `alternative-shapes`.
+
+Decisions for the extended outline (December 2026):
+- New chapters, in Part E: `incremental-cdc` (after `next-batch`: how the pipeline learns what changed), `orchestration-backfill` (after `idempotency`: a backfill is a rerun) and `batch-streaming` (last in Part E: late data and event time). Conceptual only; no Kafka, Airflow or Spark.
+- Optional chapters in Part F, built only if the lectures cover them: `semantic-layer`, `observability`, `governance` and `file-formats-partitioning`. The last one extends `workloads` conceptually; it sits in Part F so the optional chapters stay together and the numbers of the main chapters stay stable. It can move to Part A if you prefer. They show as "Optional" on the contents page.
+- Folded into existing chapters instead of becoming chapters: medallion architecture (bronze, silver, gold) as a "same idea, other names" panel in `layers`; reverse ETL as a closing section of `serving-performance` (ties to idempotency and freshness); lake vs warehouse vs lakehouse as a comparison in `alternative-shapes`.
+

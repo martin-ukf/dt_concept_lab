@@ -7,7 +7,7 @@ An interactive, bilingual (English and Slovak) guide to the ideas behind a data 
 - **Scope:** mental models and concepts only. Ignore the semester project. No tool work (dbt CLI, Git, PostgreSQL setup) in the guide.
 - **No real PostgreSQL.** Every page simulates data in the browser with plain JavaScript on a few dozen made-up rows, labelled "Sample data".
 - **Both languages from the start.** All visible text lives in `strings.en.js` and `strings.sk.js`. Code identifiers (column names, SQL, dbt names) are not translated.
-- **Chapter list:** 13 chapters in `chapters.js` (the former "ELT" and "cleaning" chapters were merged; the former "performance and alternative patterns" chapter was split in two). The array order is the chapter order; numbers are computed. Folders use slugs, never numbers.
+- **Chapter list:** 20 entries in `chapters.js` (status "ready", "planned" or "optional") (the former "ELT" and "cleaning" chapters were merged; the former "performance and alternative patterns" chapter was split in two). The array order is the chapter order; numbers are computed. Folders use slugs, never numbers.
 - **Numbering and Slovak terminology are deliberately postponed.** Slovak terms are provisional, see `docs/glossary.md`. Do not "fix" them silently; add open questions to the glossary.
 - **Show a plan before building a chapter.** For each new chapter, first present the mental model, the visuals and the interactions, and wait for approval.
 - **Each chapter:** one mental model stated in one sentence; predict-then-reveal where it fits; a "break it" control; a short bridge line to the real tool; a self-check. Details in `docs/conventions.md`.
@@ -24,7 +24,7 @@ An interactive, bilingual (English and Slovak) guide to the ideas behind a data 
 - Visual style: tokens in `shared/css/theme.css` (light and dark). Chips carry a symbol and a label, never colour alone.
 
 ## Status and next steps
-- Ready: `grain-and-star` (chapter 7 in the current order), `next-batch` (chapter 9) and `idempotency` (chapter 10).
+- Ready: `grain-and-star` (chapter 7 in the current order), `next-batch` (chapter 9) and `idempotency` (chapter 11).
 - Shared styles for option groups, shortcut buttons, live summary and notes now live in `shared/css/theme.css`.
-- Suggested next: `grain-and-star`, then `history-scd`.
+- Suggested next: `history-scd`. The outline now also holds `incremental-cdc`, `orchestration-backfill` and `batch-streaming` (planned) and four optional chapters; see `docs/chapter-plan.md`.
 - Open decisions: licence (suggested MIT for code, CC BY-SA 4.0 for text), Slovak terminology, whether to turn on GitHub Pages.
