@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Engineering Concept Lab</title>
+<meta name="claude:search" content="Contents page of an interactive guide to data engineering concepts, in English and Slovak. Lists chapters grouped in parts, each with one mental model; finished chapters link to pages with draggable and clickable widgets. Looks like a clean technical textbook index.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/css/theme.css">
+<style>
+.part{margin-top:36px}
+.part h2{display:flex;gap:12px;align-items:baseline}
+.part h2 small{font:500 13px var(--mono);color:var(--muted)}
+.chs{display:grid;gap:10px;margin-top:10px}
+.ch{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.ch .n{font:700 26px var(--display);font-stretch:80%;color:var(--muted);font-variant-numeric:tabular-nums}
+.ch b{font-size:17px}
+.ch p{margin:2px 0 0;color:var(--muted);font-size:14px;max-width:62ch}
+a.ch:hover{border-color:var(--accent)}
+.ch.planned{opacity:.7}
+@media (max-width:560px){.ch{grid-template-columns:34px 1fr}.ch .pill{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="eyebrow">Concept Lab</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lang-en" type="button" aria-pressed="true">EN</button>
+      <button id="lang-sk" type="button" aria-pressed="false">SK</button>
+    </div>
+  </div>
+  <h1 data-i18n="title"></h1>
+  <p class="lead" data-i18n="tocLead"></p>
+  <div id="toc"></div>
+  <p class="foot" data-i18n="foot"></p>
+</div>
+<script src="chapters.js"></script>
+<script src="shared/js/lab.js"></script>
+<script src="shared/js/strings.en.js"></script>
+<script src="shared/js/strings.sk.js"></script>
+<script>
+LAB.start(() => {
+  const {t, esc} = LAB;
+  const toc = document.getElementById("toc");
+  let n = 0, html = "";
+  LAB_PARTS.forEach((p, pi) => {
+    const chs = LAB_CHAPTERS.filter(c => c.part === p.id);
+    const cards = chs.map(c => {
+      n++;
+      const ready = c.status === "ready";
+      const inner = "<span class='n'>" + n + "</span><span><b>" + esc(c.title[LAB.lang]) + "</b><p>" + esc(c.model[LAB.lang]) + "</p></span>" +
+        "<span class='pill " + (ready ? "c-ok" : "") + "'>" + esc(t(ready ? "statusReady" : "statusPlanned")) + "</span>";
+      return ready ? "<a class='ch' href='chapters/" + c.slug + "/index.html'>" + inner + "</a>" : "<div class='ch planned'>" + inner + "</div>";
+    }).join("");
+    html += "<section class='part'><h2><small>" + esc(t("part")) + " " + p.id + "</small>" + esc(p[LAB.lang]) + "</h2><div class='chs'>" + cards + "</div></section>";
+  });
+  toc.innerHTML = html;
+});
+</script>
+</body>
+</html>

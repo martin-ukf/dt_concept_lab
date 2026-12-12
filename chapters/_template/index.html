@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter title</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/css/theme.css">
+<link rel="stylesheet" href="chapter.css">
+</head>
+<!-- data-chapter must equal the slug in chapters.js: it fills the "Part X · name" label. -->
+<body data-chapter="your-slug">
+<div class="wrap">
+  <div class="top">
+    <span><a class="back" href="../../index.html" data-i18n="allChapters"></a><span class="eyebrow" id="eyebrow"></span></span>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lang-en" type="button" aria-pressed="true">EN</button>
+      <button id="lang-sk" type="button" aria-pressed="false">SK</button>
+    </div>
+  </div>
+  <h1 data-i18n="h1"></h1>
+  <p class="lead" data-i18n="lead"></p>
+  <div class="model"><b data-i18n="modelLabel"></b><p data-i18n="model"></p></div>
+
+  <section id="s1">
+    <h2 data-i18n="s1t"></h2>
+    <p class="intro" data-i18n="s1i"></p>
+    <div class="card"><p id="demo"></p><button type="button" class="btn" id="go" data-i18n="go"></button></div>
+  </section>
+
+  <section id="check">
+    <h2 data-i18n="checkT"></h2>
+    <div id="quiz"></div>
+  </section>
+  <p class="foot" data-i18n="foot"></p>
+</div>
+<script src="../../chapters.js"></script>
+<script src="../../shared/js/lab.js"></script>
+<script src="../../shared/js/widgets.js"></script>
+<script src="../../shared/js/strings.en.js"></script>
+<script src="../../shared/js/strings.sk.js"></script>
+<script src="strings.en.js"></script>
+<script src="strings.sk.js"></script>
+<script src="chapter.js"></script>
+</body>
+</html>

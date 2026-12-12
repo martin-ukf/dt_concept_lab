@@ -1,0 +1,52 @@
+/* Chapter manifest. The ORDER of this array is the chapter order: numbers on the contents page are
+   computed from it, so reordering or renumbering means moving an entry, nothing else.
+   status: "ready" (page exists) or "planned". Slovak text is provisional, see docs/glossary.md. */
+window.LAB_PARTS = [
+  {id:"A", en:"Seeing data differently",            sk:"Pohľad na dáta"},
+  {id:"B", en:"Architecture of the pipeline",       sk:"Architektúra pipeline"},
+  {id:"C", en:"Transformation as a dependency graph", sk:"Transformácia ako graf závislostí"},
+  {id:"D", en:"Modeling for questions",             sk:"Modelovanie pre otázky"},
+  {id:"E", en:"Pipelines over time",                sk:"Pipeline v čase"},
+  {id:"F", en:"Serving and the bigger picture",     sk:"Obsluha dát a širší obraz"}
+];
+window.LAB_CHAPTERS = [
+  {slug:"workloads", part:"A", status:"planned",
+   title:{en:"Two workloads, two shapes", sk:"Dve záťaže, dva tvary"},
+   model:{en:"The same data is arranged differently depending on whether you write one row or read a million.", sk:"Tie isté dáta sa usporiadajú inak podľa toho, či zapisujete jeden riadok, alebo čítate milión."}},
+  {slug:"data-shapes", part:"A", status:"planned",
+   title:{en:"Data has shapes", sk:"Dáta majú tvar"},
+   model:{en:"Structure is a property of the data, and it decides how much work you do before you can use it.", sk:"Štruktúra je vlastnosť dát a rozhoduje o tom, koľko práce treba urobiť, kým ich možno použiť."}},
+  {slug:"layers", part:"B", status:"planned",
+   title:{en:"Layers have jobs and promises", sk:"Vrstvy majú úlohy a záväzky"},
+   model:{en:"Each layer promises something to the layer after it.", sk:"Každá vrstva sľubuje niečo vrstve, ktorá po nej nasleduje."}},
+  {slug:"elt-and-cleaning", part:"B", status:"planned",
+   title:{en:"ELT and cleaning decisions", sk:"ELT a rozhodnutia pri čistení"},
+   model:{en:"Where the work happens decides what survives, and every cleaning rule is a business decision.", sk:"Miesto, kde sa práca robí, rozhoduje o tom, čo zostane zachované, a každé pravidlo čistenia je obchodné rozhodnutie."}},
+  {slug:"dependencies", part:"C", status:"planned",
+   title:{en:"Dependencies and materialization", sk:"Závislosti a materializácia"},
+   model:{en:"A transformation pipeline is a graph: ref() is an edge, and build order follows from it.", sk:"Transformačná pipeline je graf: ref() je hrana a poradie zostavenia z neho vyplýva."}},
+  {slug:"data-quality", part:"C", status:"planned",
+   title:{en:"Data quality as executable claims", sk:"Kvalita dát ako spustiteľné tvrdenia"},
+   model:{en:"A test is a query that returns the rows that violate a claim.", sk:"Test je dopyt, ktorý vráti riadky porušujúce dané tvrdenie."}},
+  {slug:"grain-and-star", part:"D", status:"planned",
+   title:{en:"Grain, facts and dimensions", sk:"Granularita, fakty a dimenzie"},
+   model:{en:"The grain is the sentence “one row per ___”; every other design decision follows from it.", sk:"Granularita je veta „jeden riadok na ___“; z nej vyplýva každé ďalšie rozhodnutie návrhu."}},
+  {slug:"history-scd", part:"D", status:"planned",
+   title:{en:"Remembering history", sk:"Pamätanie histórie"},
+   model:{en:"A dimension row is a claim about a period of time: overwrite it, or keep the old one.", sk:"Riadok dimenzie je tvrdenie o určitom období: môžete ho prepísať, alebo zachovať starý."}},
+  {slug:"next-batch", part:"E", status:"ready",
+   title:{en:"The next batch arrives", sk:"Prichádza ďalšia dávka"},
+   model:{en:"Every incoming record is new, changed, a duplicate, or late.", sk:"Každý prichádzajúci záznam je nový, zmenený, duplikát alebo oneskorený."}},
+  {slug:"idempotency", part:"E", status:"planned",
+   title:{en:"Idempotency and restart", sk:"Idempotencia a reštart"},
+   model:{en:"Running a step twice must give the same result as running it once.", sk:"Dvojité spustenie kroku musí dať rovnaký výsledok ako jedno."}},
+  {slug:"serving-performance", part:"F", status:"planned",
+   title:{en:"Serving and speed", sk:"Obsluha dát a rýchlosť"},
+   model:{en:"You pay for an answer when you ask the question, or in advance.", sk:"Za odpoveď zaplatíte, keď sa pýtate, alebo vopred."}},
+  {slug:"alternative-shapes", part:"F", status:"planned",
+   title:{en:"Alternative shapes and patterns", sk:"Alternatívne tvary a vzory"},
+   model:{en:"Star, snowflake, wide table, Data Vault, Data Mesh and feature tables solve problems at different levels.", sk:"Hviezda, snehová vločka, široká tabuľka, Data Vault, Data Mesh a feature tabuľky riešia problémy na rôznych úrovniach."}},
+  {slug:"lineage", part:"F", status:"planned",
+   title:{en:"Lineage", sk:"Pôvod dát (lineage)"},
+   model:{en:"Lineage answers what a number depends on and what depends on it.", sk:"Lineage odpovedá na to, od čoho číslo závisí a čo závisí od neho."}}
+];

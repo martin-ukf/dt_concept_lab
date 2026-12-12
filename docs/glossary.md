@@ -1,0 +1,26 @@
+# Glossary (EN / SK)
+
+The Slovak column is **provisional**. Review it chapter by chapter and keep this table as the single source of terms; the strings files should follow it.
+
+| English | Slovak (provisional) | Note |
+|---|---|---|
+| batch | dávka | |
+| watermark | watermark | keep English, or "hranica spracovania"? decide |
+| lookback window | spätné okno | |
+| late-arriving record | oneskorený záznam | |
+| duplicate | duplikát | |
+| changed record | zmenený záznam | |
+| append | pripojenie (append) | |
+| merge by key | zlúčenie podľa kľúča (merge) | |
+| full reload | úplné opätovné načítanie | |
+| incremental load | inkrementálne načítanie | |
+| warehouse | úložisko dát | alternatives: dátový sklad |
+| source of truth | zdroj pravdy | |
+| schema drift | zmena schémy zdroja (schema drift) | |
+| idempotency | idempotencia | |
+| lineage | pôvod dát (lineage) | |
+| grain | granularita | |
+| fact / dimension | fakt / dimenzia | |
+| slowly changing dimension | pomaly sa meniaca dimenzia (SCD) | |
+| pipeline | pipeline | usually left in English |
+| materialization | materializácia | |

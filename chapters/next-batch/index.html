@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The next batch arrives</title>
+<meta name="claude:search" content="An interactive teaching page about loading a second batch of data into an analytical warehouse. Visitors classify incoming records as new, changed, duplicate or late, try load strategies (full reload, append, watermark, merge, lookback) against a simulated table, and see schema drift policies. Available in English and Slovak. Looks like a clean technical textbook with live widgets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/css/theme.css">
+<link rel="stylesheet" href="chapter.css">
+</head>
+<body data-chapter="next-batch">
+<div class="wrap">
+  <div class="top">
+    <span><a class="back" href="../../index.html" data-i18n="allChapters"></a><span class="eyebrow" id="eyebrow"></span></span>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lang-en" type="button" aria-pressed="true">EN</button>
+      <button id="lang-sk" type="button" aria-pressed="false">SK</button>
+    </div>
+  </div>
+  <h1 data-i18n="h1"></h1>
+  <p class="lead" data-i18n="lead"></p>
+  <div class="model"><b data-i18n="modelLabel"></b><p data-i18n="model"></p></div>
+
+  <section id="s1">
+    <h2 data-i18n="s1t"></h2>
+    <p class="intro" data-i18n="s1i"></p>
+    <div class="grid2">
+      <div class="card">
+        <h3><span data-i18n="whT"></span><span class="tag" data-i18n="sample"></span></h3>
+        <div class="tscroll"><table id="whTable"></table></div>
+        <p class="wm" id="wmLine"></p>
+      </div>
+      <div class="card">
+        <h3><span data-i18n="b2T"></span><span class="tag" data-i18n="sample"></span></h3>
+        <div class="tscroll"><table id="b2Table"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2 data-i18n="s2t"></h2>
+    <p class="intro" data-i18n="s2i"></p>
+    <div class="card">
+      <div class="dtree" id="dtree"></div>
+      <div class="leg" id="legend"></div>
+      <div id="recs"></div>
+      <div class="scorebar"><span id="score"></span><button type="button" class="btn" id="resetCls" data-i18n="retry"></button></div>
+      <p class="after" id="afterCls" hidden></p>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2 data-i18n="s3t"></h2>
+    <p class="intro" data-i18n="s3i"></p>
+    <div class="presets"><span data-i18n="presetsL"></span><span id="presetBtns" style="display:contents"></span><span class="pill" id="customPill" hidden></span></div>
+    <div class="ctl">
+      <fieldset>
+        <legend data-i18n="stratL"></legend>
+        <label class="opt"><input type="radio" name="mode" value="full" id="m-full"><span><span data-i18n="full"></span><small data-i18n="fullD"></small></span></label>
+        <label class="opt"><input type="radio" name="mode" value="inc" id="m-inc"><span><span data-i18n="inc"></span><small data-i18n="incD"></small></span></label>
+      </fieldset>
+      <p class="tlnote" id="notUsed" hidden></p>
+      <div id="incCtl" class="grid2">
+        <fieldset>
+          <legend data-i18n="filterL"></legend>
+          <label class="opt"><input type="radio" name="filter" value="all" id="f-all"><span><span data-i18n="fAll"></span><small id="fAllD"></small></span></label>
+          <label class="opt"><input type="radio" name="filter" value="wm" id="f-wm"><span><span data-i18n="fWm"></span><small id="fWmD"></small></span></label>
+          <label class="opt"><input type="radio" name="filter" value="look" id="f-look"><span><span data-i18n="fLook"></span><small id="fLookD"></small></span></label>
+          <div class="look"><input type="range" id="look" min="0" max="5" step="1" value="3" aria-label="Lookback"><span id="lookV"></span></div>
+        </fieldset>
+        <fieldset>
+          <legend data-i18n="writeL"></legend>
+          <label class="opt"><input type="radio" name="write" value="append" id="w-append"><span><span data-i18n="wAppend"></span><small id="wAppendD"></small></span></label>
+          <label class="opt"><input type="radio" name="write" value="merge" id="w-merge"><span><span data-i18n="wMerge"></span><small id="wMergeD"></small></span></label>
+        </fieldset>
+      </div>
+    </div>
+    <div class="sum card"><b data-i18n="sumL"></b><span id="sumText"></span></div>
+    <div class="flow" id="flow"></div>
+    <div class="livehead"><h3 style="margin:0" data-i18n="liveT"></h3><span data-i18n="liveHint"></span></div>
+
+    <h3 data-i18n="tlT"></h3>
+    <div class="tllegend" id="tlLegend"></div>
+    <div class="tl" id="tl"></div>
+    <p class="tlnote" id="tlNote"></p>
+
+    <div class="stats">
+      <div class="stat"><small data-i18n="sRead"></small><strong id="stRead"></strong></div>
+      <div class="stat"><small data-i18n="sWrite"></small><strong id="stWrite"></strong></div>
+      <div class="stat"><small data-i18n="sRows"></small><strong id="stRows"></strong> <small id="stExp" style="display:inline"></small></div>
+    </div>
+
+    <h3 data-i18n="resT"></h3>
+    <div id="verdict"></div>
+    <div class="card" id="resCard"><div class="tscroll"><table id="resTable"></table></div></div>
+    <div class="notes" id="notes"></div>
+
+    <div class="card scale">
+      <h3 data-i18n="scaleT"></h3>
+      <label for="hist" id="histL"></label><br>
+      <input type="range" id="hist" min="4" max="9" step="0.25" value="6">
+      <div class="barrow"><span data-i18n="barFull"></span><div class="track"><div class="bar" id="barFull"></div></div></div>
+      <div class="barrow"><span data-i18n="barInc"></span><div class="track"><div class="bar small" id="barInc"></div></div></div>
+      <p class="tlnote" id="ratio"></p>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2 data-i18n="s4t"></h2>
+    <p class="intro" data-i18n="s4i"></p>
+    <div class="pol" id="policies"></div>
+    <div class="grid2">
+      <div class="card">
+        <h3><span data-i18n="b3T"></span><span class="tag" data-i18n="sample"></span></h3>
+        <div class="tscroll"><table id="b3Table"></table></div>
+      </div>
+      <div class="card">
+        <div class="runlog"><span data-i18n="runL"></span><span class="pill" id="runStatus"></span></div>
+        <h3 data-i18n="tgtT"></h3>
+        <div class="tscroll"><table id="tgtTable"></table></div>
+      </div>
+    </div>
+    <p class="trade" id="driftOut"></p>
+    <p class="trade" data-i18n="trade"></p>
+  </section>
+
+  <section id="s5">
+    <h2 data-i18n="s5t"></h2>
+    <div id="quiz"></div>
+  </section>
+
+  <section id="s6">
+    <div class="bridge"><h3 data-i18n="brT"></h3><p style="margin:0" data-i18n-html="brP"></p></div>
+    <p class="foot" data-i18n="foot"></p>
+  </section>
+</div>
+<script src="../../chapters.js"></script>
+<script src="../../shared/js/lab.js"></script>
+<script src="../../shared/js/widgets.js"></script>
+<script src="../../shared/js/strings.en.js"></script>
+<script src="../../shared/js/strings.sk.js"></script>
+<script src="strings.en.js"></script>
+<script src="strings.sk.js"></script>
+<script src="engine.js"></script>
+<script src="chapter.js"></script>
+</body>
+</html>
