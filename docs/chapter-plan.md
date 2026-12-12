@@ -11,7 +11,7 @@ Scope: the mental models behind the labs. Tool work (dbt CLI, Git, PostgreSQL se
 | B | ELT and cleaning decisions (`elt-and-cleaning`) | Where work happens decides what survives; every cleaning rule is a business decision. | ETL/ELT toggle with "business rule changed"; choose a rule per dirty value, totals update |
 | C | Dependencies and materialization (`dependencies`) | A pipeline is a graph; `ref()` is an edge. | Shuffle script order vs DAG; edit a node, downstream lights up; view vs table cost timeline |
 | C | Data quality as executable claims (`data-quality`) | A test is a query returning the violating rows. | Inject bad rows, see which test fires; fail vs quarantine gate |
-| D | Grain, facts and dimensions (`grain-and-star`) | The grain is "one row per ___". | Choose a grain; fan-out inflates revenue; key reuse |
+| D | **Grain, facts and dimensions (`grain-and-star`)** — ready | The grain is "one row per ___". | Pick a grain and see which questions survive; predict row counts; fan-out inflates a fee (naive, DISTINCT, separate table, allocate); sort columns into a star with three dimension types (regular, date used twice, degenerate); natural vs surrogate key when the source reuses a code |
 | D | Remembering history (`history-scd`) | A dimension row is a claim about a period. | Change an attribute; Type 1 vs Type 2 on a timeline |
 | E | **The next batch arrives (`next-batch`)** — ready | Every incoming record is new, changed, a duplicate or late. | Classify records; strategy lab with timeline; schema drift policies |
 | E | **Idempotency and restart (`idempotency`)** — ready | Running a step twice equals running it once. | Kill a run at any step and rerun; append vs upsert vs replace |
@@ -20,3 +20,5 @@ Scope: the mental models behind the labs. Tool work (dbt CLI, Git, PostgreSQL se
 | F | Lineage (`lineage`) | What does this number depend on, and what depends on it? | Trace a field back; rename a source column and see what breaks |
 
 Decisions recorded: ELT and cleaning were merged into one chapter; the former "performance and alternative patterns" chapter was split in two (serving and speed; alternative shapes and patterns). No real PostgreSQL is used anywhere; all pages simulate their data in the browser.
+
+Decisions for `grain-and-star`: key reuse is covered in a short version (history of changing attributes stays in `history-scd`); dimension types discussed here are regular, date (role-playing) and degenerate; snowflake, bridge tables and conformed dimensions stay in `alternative-shapes`.

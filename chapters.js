@@ -28,7 +28,7 @@ window.LAB_CHAPTERS = [
   {slug:"data-quality", part:"C", status:"planned",
    title:{en:"Data quality as executable claims", sk:"Kvalita dát ako spustiteľné tvrdenia"},
    model:{en:"A test is a query that returns the rows that violate a claim.", sk:"Test je dopyt, ktorý vráti riadky porušujúce dané tvrdenie."}},
-  {slug:"grain-and-star", part:"D", status:"planned",
+  {slug:"grain-and-star", part:"D", status:"ready",
    title:{en:"Grain, facts and dimensions", sk:"Granularita, fakty a dimenzie"},
    model:{en:"The grain is the sentence “one row per ___”; every other design decision follows from it.", sk:"Granularita je veta „jeden riadok na ___“; z nej vyplýva každé ďalšie rozhodnutie návrhu."}},
   {slug:"history-scd", part:"D", status:"planned",

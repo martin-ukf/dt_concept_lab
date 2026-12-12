@@ -1,0 +1,68 @@
+/* Styles for the "grain-and-star" chapter only. */
+.c-warn{--c:var(--changed)}
+.stmt{font-size:17px;font-weight:500;margin:6px 0 14px;max-width:72ch}
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.card{min-width:0}
+.g12{grid-template-columns:3fr 2fr;align-items:start}
+@media (max-width:860px){.g12{grid-template-columns:minmax(0,1fr)}}
+th.keycol{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
+td.keycol{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.card h3 .tag{margin-left:8px}
+.qlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.qrow{display:grid;grid-template-columns:170px 1fr;gap:10px;align-items:start;font-size:15px}
+.qrow .pill{white-space:nowrap;justify-self:start}
+.qrow small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+@media (max-width:520px){.qrow{grid-template-columns:1fr;gap:4px}}
+/* predictions (same look as the other chapters) */
+.case{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.case .qline{font-weight:600;margin:0 0 8px}
+.case .choices{display:flex;flex-wrap:wrap;gap:8px}
+.case .choices button{font:500 14px var(--mono);min-width:48px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer}
+.case .choices button:hover:not(:disabled){border-color:var(--accent)}
+.case .choices button:disabled{cursor:default;opacity:.55}
+.case .choices button.pick{opacity:1;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+.case .fb{margin-top:10px;font-size:14px}
+.case .fb .verdict{font-weight:600}
+.case .fb .verdict.good{color:var(--good)}.case .fb .verdict.bad{color:var(--bad)}
+.case .fb p{margin:4px 0 0;color:var(--muted);max-width:70ch}
+.scorebar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px;font:500 14px var(--mono)}
+/* fan-out */
+.tl2{font:500 13px var(--mono);margin:8px 0 0;color:var(--muted)}
+.tl2.bad{color:var(--bad)}
+tr.dupr td{background:color-mix(in srgb,var(--duplicate,var(--muted)) 14%,transparent)}
+/* sorting columns */
+.classify{display:grid;gap:10px}
+.crow{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.chead{display:flex;gap:12px;align-items:baseline;margin-bottom:8px}
+.chead code{font-size:14px;font-weight:500}
+.chead .sample{font:400 13px var(--mono);color:var(--muted)}
+.cbtns{display:flex;flex-wrap:wrap;gap:8px}
+.cbtns button{font:500 13px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 11px;border-radius:8px;cursor:pointer}
+.cbtns button:hover{border-color:var(--accent)}
+.cbtns button.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--surface))}
+.cbtns button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.cfb{margin:8px 0 0;font-size:14px;color:var(--muted);max-width:72ch}
+.cfb.good b{color:var(--good)}.cfb.bad b{color:var(--bad)}
+/* the star */
+.star{display:grid;gap:14px}
+.sdims{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.sdims{grid-template-columns:1fr}}
+.sd,.sfact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sd h4,.sfact h4{margin:0 0 8px;font:600 14px var(--body)}
+.sd .sk{margin:10px 0 0;font:400 12px var(--mono);color:var(--muted)}
+.sd.bad-card{border-color:var(--bad)}
+.sfact{border:2px solid var(--accent)}
+.frow{display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:start;padding:6px 0;border-top:1px solid var(--line);border-radius:6px}
+.frow .fl{font:500 13px var(--body);color:var(--muted)}
+@media (max-width:620px){.frow{grid-template-columns:1fr;gap:4px}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip2{font:500 12px var(--mono);padding:2px 9px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+.chip2.key{border-color:var(--accent)}
+.chip2.bad{border-color:var(--bad);color:var(--bad)}
+.none{color:var(--muted)}
+.hl{outline:3px solid var(--accent);outline-offset:2px;background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.chip2.hl{outline-width:2px}
+/* keys */
+.keyboxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+@media (max-width:860px){.keyboxes{grid-template-columns:minmax(0,1fr)}}
+.keyboxes h3{margin-bottom:6px}

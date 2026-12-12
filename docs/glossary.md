@@ -21,6 +21,13 @@ The Slovak column is **provisional**. Review it chapter by chapter and keep this
 | lineage | pôvod dát (lineage) | |
 | grain | granularita | |
 | fact / dimension | fakt / dimenzia | |
+| fact table / dimension table | faktová tabuľka / dimenzná tabuľka | |
+| measure | miera | additive = aditívna (sčítateľná) |
+| surrogate key / natural key | náhradný kľúč / prirodzený kľúč | |
+| degenerate dimension | degenerovaná dimenzia | identifier kept in the fact |
+| role-playing dimension | dimenzia s rolami | one date dimension used as order date and ship date |
+| fan-out | znásobenie riadkov (fan-out) | a join repeats a coarser-grain value on each row |
+| star schema | hviezdicová schéma | |
 | slowly changing dimension | pomaly sa meniaca dimenzia (SCD) | |
 | pipeline | pipeline | usually left in English |
 | materialization | materializácia | |

@@ -24,7 +24,7 @@ An interactive, bilingual (English and Slovak) guide to the ideas behind a data 
 - Visual style: tokens in `shared/css/theme.css` (light and dark). Chips carry a symbol and a label, never colour alone.
 
 ## Status and next steps
-- Ready: `next-batch` (chapter 9 in the current order) and `idempotency` (chapter 10).
+- Ready: `grain-and-star` (chapter 7 in the current order), `next-batch` (chapter 9) and `idempotency` (chapter 10).
 - Shared styles for option groups, shortcut buttons, live summary and notes now live in `shared/css/theme.css`.
 - Suggested next: `grain-and-star`, then `history-scd`.
 - Open decisions: licence (suggested MIT for code, CC BY-SA 4.0 for text), Slovak terminology, whether to turn on GitHub Pages.
