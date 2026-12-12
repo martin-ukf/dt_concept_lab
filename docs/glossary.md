@@ -24,3 +24,10 @@ The Slovak column is **provisional**. Review it chapter by chapter and keep this
 | slowly changing dimension | pomaly sa meniaca dimenzia (SCD) | |
 | pipeline | pipeline | usually left in English |
 | materialization | materializácia | |
+| idempotent step | idempotentný krok | |
+| run log | log behu | |
+| transaction | transakcia | |
+| rollback | vrátenie späť (rollback) | |
+| restart / resume | reštart / pokračovanie | resume = continue after the last logged step |
+| delete and insert | zmazať a vložiť | |
+| daily total | denný súčet | |

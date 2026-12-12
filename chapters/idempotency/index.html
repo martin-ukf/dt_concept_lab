@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idempotency and restart</title>
+<meta name="claude:search" content="An interactive teaching page about what happens when a data pipeline crashes halfway and is run again. Visitors step through a four-step run, predict outcomes, and combine write patterns (append, merge, delete and insert), total refresh methods, crash points, transactions and restart styles to see duplicates or wrong totals. English and Slovak. Looks like a clean technical textbook with live widgets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/css/theme.css">
+<link rel="stylesheet" href="chapter.css">
+</head>
+<body data-chapter="idempotency">
+<div class="wrap">
+  <div class="top">
+    <span><a class="back" href="../../index.html" data-i18n="allChapters"></a><span class="eyebrow" id="eyebrow"></span></span>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lang-en" type="button" aria-pressed="true">EN</button>
+      <button id="lang-sk" type="button" aria-pressed="false">SK</button>
+    </div>
+  </div>
+  <h1 data-i18n="h1"></h1>
+  <p class="lead" data-i18n="lead"></p>
+  <div class="model"><b data-i18n="modelLabel"></b><p data-i18n="model"></p></div>
+
+  <section id="s1">
+    <h2 data-i18n="s1t"></h2>
+    <p class="intro" data-i18n="s1i"></p>
+    <div class="track" id="track"></div>
+    <div class="card">
+      <div class="sboxes" id="sboxes"></div>
+      <div class="btnrow">
+        <button type="button" class="btn" id="stBack" data-i18n="back"></button>
+        <button type="button" class="btn primary" id="stNext" data-i18n="next"></button>
+        <button type="button" class="btn" id="stReset" data-i18n="restart"></button>
+        <span class="tag" data-i18n="sample"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2 data-i18n="s2t"></h2>
+    <p class="intro" data-i18n="s2i"></p>
+    <div id="cases"></div>
+    <div class="scorebar"><span id="score"></span><button type="button" class="btn" id="resetPred" data-i18n="retry"></button></div>
+  </section>
+
+  <section id="s3">
+    <h2 data-i18n="s3t"></h2>
+    <p class="intro" data-i18n="s3i"></p>
+    <div class="presets"><span data-i18n="presetsL"></span><span id="presetBtns" style="display:contents"></span><span class="pill" id="customPill" hidden></span></div>
+    <p class="tlnote" id="presetMsg" aria-live="polite" hidden></p>
+    <div class="ctl">
+      <div class="grid2">
+        <fieldset><legend data-i18n="l1"></legend><div id="optWrite"></div></fieldset>
+        <fieldset><legend data-i18n="l2"></legend><div id="optTotal"></div></fieldset>
+      </div>
+      <div class="grid2">
+        <fieldset><legend data-i18n="l3"></legend><div id="optCrash"></div></fieldset>
+        <fieldset><legend data-i18n="l4"></legend><div id="optRestart"></div></fieldset>
+      </div>
+      <details class="more">
+        <summary data-i18n="detT"></summary>
+        <p class="tlnote" data-i18n="detI"></p>
+        <div id="optTx"></div>
+        <p class="tlnote" data-i18n="detNote"></p>
+      </details>
+    </div>
+    <div class="sum card"><b data-i18n="sumL"></b><span id="sumChips"></span></div>
+
+    <div class="livehead"><h3 style="margin:0" data-i18n="liveT"></h3><span data-i18n="liveHint"></span></div>
+    <div class="attempts" id="attempts"></div>
+    <div class="grid2" id="tblBoxes"></div>
+    <div id="verdict"></div>
+    <div class="notes" id="notes"></div>
+
+    <h3 style="margin-top:28px" data-i18n="gridT"></h3>
+    <p class="tlnote" data-i18n="gridHint"></p>
+    <div class="tscroll"><table class="grid" id="grid"></table></div>
+    <p class="tlnote" data-i18n="gHalf"></p>
+  </section>
+
+  <section id="s4">
+    <h2 data-i18n="s4t"></h2>
+    <div id="quiz"></div>
+  </section>
+
+  <section id="s5">
+    <div class="bridge"><h3 data-i18n="brT"></h3><p style="margin:0" data-i18n-html="brP"></p></div>
+    <p class="foot" data-i18n="foot"></p>
+  </section>
+</div>
+<script src="../../chapters.js"></script>
+<script src="../../shared/js/lab.js"></script>
+<script src="../../shared/js/widgets.js"></script>
+<script src="../../shared/js/strings.en.js"></script>
+<script src="../../shared/js/strings.sk.js"></script>
+<script src="strings.en.js"></script>
+<script src="strings.sk.js"></script>
+<script src="engine.js"></script>
+<script src="chapter.js"></script>
+</body>
+</html>

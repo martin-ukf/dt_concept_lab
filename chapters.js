@@ -37,7 +37,7 @@ window.LAB_CHAPTERS = [
   {slug:"next-batch", part:"E", status:"ready",
    title:{en:"The next batch arrives", sk:"Prichádza ďalšia dávka"},
    model:{en:"Every incoming record is new, changed, a duplicate, or late.", sk:"Každý prichádzajúci záznam je nový, zmenený, duplikát alebo oneskorený."}},
-  {slug:"idempotency", part:"E", status:"planned",
+  {slug:"idempotency", part:"E", status:"ready",
    title:{en:"Idempotency and restart", sk:"Idempotencia a reštart"},
    model:{en:"Running a step twice must give the same result as running it once.", sk:"Dvojité spustenie kroku musí dať rovnaký výsledok ako jedno."}},
   {slug:"serving-performance", part:"F", status:"planned",

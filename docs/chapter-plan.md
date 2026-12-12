@@ -14,7 +14,7 @@ Scope: the mental models behind the labs. Tool work (dbt CLI, Git, PostgreSQL se
 | D | Grain, facts and dimensions (`grain-and-star`) | The grain is "one row per ___". | Choose a grain; fan-out inflates revenue; key reuse |
 | D | Remembering history (`history-scd`) | A dimension row is a claim about a period. | Change an attribute; Type 1 vs Type 2 on a timeline |
 | E | **The next batch arrives (`next-batch`)** — ready | Every incoming record is new, changed, a duplicate or late. | Classify records; strategy lab with timeline; schema drift policies |
-| E | Idempotency and restart (`idempotency`) | Running a step twice equals running it once. | Kill a run at any step and rerun; append vs upsert vs replace |
+| E | **Idempotency and restart (`idempotency`)** — ready | Running a step twice equals running it once. | Kill a run at any step and rerun; append vs upsert vs replace |
 | F | Serving and speed (`serving-performance`) | Pay for an answer at query time or in advance. | Row-count slider, scan vs index, aggregate table freshness |
 | F | Alternative shapes and patterns (`alternative-shapes`) | Star, snowflake, wide table, Vault, Mesh and feature tables solve problems at different levels. | Compare shapes on joins/duplication/maintenance; sort patterns by level of abstraction |
 | F | Lineage (`lineage`) | What does this number depend on, and what depends on it? | Trace a field back; rename a source column and see what breaks |
