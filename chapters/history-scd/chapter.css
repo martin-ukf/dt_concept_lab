@@ -1,0 +1,56 @@
+/* Styles for the "history-scd" chapter only. */
+.c-warn{--c:var(--changed)}
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
+.card{min-width:0}
+.g12{grid-template-columns:3fr 2fr;align-items:start}
+@media (max-width:860px){.g12{grid-template-columns:minmax(0,1fr)}}
+.card h3 .tag{margin-left:8px}
+/* timeline */
+.axis{position:relative;height:18px;margin-bottom:6px;font:400 11px var(--mono);color:var(--muted)}
+.axis .tick{position:absolute;top:0;transform:translateX(0)}
+.tlcap{margin:10px 0 4px;font:500 13px var(--body);color:var(--muted)}
+.track{position:relative;height:38px;border-radius:8px;background:color-mix(in srgb,var(--muted) 10%,var(--surface));overflow:hidden}
+.track.dots{height:34px;overflow:visible}
+.bar{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 10px;font:500 13px var(--mono);white-space:nowrap;overflow:hidden}
+.bar.old{background:color-mix(in srgb,var(--duplicate) 22%,var(--surface));color:var(--ink);border-right:2px solid var(--surface)}
+.bar.new{background:color-mix(in srgb,var(--accent) 20%,var(--surface));color:var(--ink)}
+.mv{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--bad)}
+.mv span{position:absolute;top:2px;left:5px;font:500 11px var(--mono);color:var(--bad);white-space:nowrap;background:var(--surface);padding:0 3px;border-radius:3px}
+.dot{position:absolute;top:50%;width:0;height:0}
+.dot b{position:absolute;transform:translate(-50%,-50%);min-width:30px;text-align:center;font:500 12px var(--mono);background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:3px 8px}
+/* tables */
+tr.hl td{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+tr.dupr td{background:color-mix(in srgb,var(--duplicate,var(--muted)) 14%,transparent)}
+td.badn{color:var(--bad)}
+.tl2{font:500 13px var(--mono);margin:0 0 8px;color:var(--muted)}
+.lost{margin:0;font-size:15px;max-width:60ch}
+/* predictions */
+.case{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.case .qline{font-weight:600;margin:0 0 8px}
+.case .choices{display:flex;flex-wrap:wrap;gap:8px}
+.case .choices button{font:500 14px var(--mono);min-width:52px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer}
+.case .choices button:hover:not(:disabled){border-color:var(--accent)}
+.case .choices button:disabled{cursor:default;opacity:.55}
+.case .choices button.pick{opacity:1;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+.case .fb{margin-top:10px;font-size:14px}
+.case .fb .verdict{font-weight:600}
+.case .fb .verdict.good{color:var(--good)}.case .fb .verdict.bad{color:var(--bad)}
+.case .fb p{margin:4px 0 0;color:var(--muted);max-width:70ch}
+.scorebar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px;font:500 14px var(--mono)}
+/* per-attribute decisions */
+.classify{display:grid;gap:10px}
+.crow{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.chead{margin-bottom:8px;font:500 14px var(--mono)}
+.cbtns{display:flex;flex-wrap:wrap;gap:8px}
+.cbtns button{font:500 13px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 11px;border-radius:8px;cursor:pointer}
+.cbtns button:hover{border-color:var(--accent)}
+.cbtns button.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--surface))}
+.cbtns button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.cbtns button.warn{border-color:var(--changed);background:color-mix(in srgb,var(--changed) 14%,var(--surface))}
+.cfb{margin:8px 0 0;font-size:14px;color:var(--muted);max-width:72ch}
+.sumcard{margin-top:16px}
+.annarows{font:500 14px var(--mono);margin:0 0 10px}
+.qlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.qrow{display:grid;grid-template-columns:170px 1fr;gap:10px;align-items:start;font-size:15px}
+.qrow .pill{white-space:nowrap;justify-self:start}
+@media (max-width:520px){.qrow{grid-template-columns:1fr;gap:4px}}
