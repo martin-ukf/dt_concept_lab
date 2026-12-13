@@ -29,6 +29,10 @@ The Slovak column is **provisional**. Review it chapter by chapter and keep this
 | fan-out | znásobenie riadkov (fan-out) | a join repeats a coarser-grain value on each row |
 | star schema | hviezdicová schéma | |
 | slowly changing dimension | pomaly sa meniaca dimenzia (SCD) | |
+| Type 1 / Type 2 | typ 1 (prepísanie) / typ 2 | confirmed by the lecturer |
+| validity period | obdobie platnosti | valid_from / valid_to; end date excluded |
+| current row | aktuálny riadok | is_current |
+| snapshot (dbt) | snapshot (snímka) | |
 | pipeline | pipeline | usually left in English |
 | materialization | materializácia | |
 | idempotent step | idempotentný krok | |

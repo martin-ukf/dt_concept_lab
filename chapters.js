@@ -31,7 +31,7 @@ window.LAB_CHAPTERS = [
   {slug:"grain-and-star", part:"D", status:"ready",
    title:{en:"Grain, facts and dimensions", sk:"Granularita, fakty a dimenzie"},
    model:{en:"The grain is the sentence “one row per ___”; every other design decision follows from it.", sk:"Granularita je veta „jeden riadok na ___“; z nej vyplýva každé ďalšie rozhodnutie návrhu."}},
-  {slug:"history-scd", part:"D", status:"planned",
+  {slug:"history-scd", part:"D", status:"ready",
    title:{en:"Remembering history", sk:"Pamätanie histórie"},
    model:{en:"A dimension row is a claim about a period of time: overwrite it, or keep the old one.", sk:"Riadok dimenzie je tvrdenie o určitom období: môžete ho prepísať, alebo zachovať starý."}},
   {slug:"next-batch", part:"E", status:"ready",
