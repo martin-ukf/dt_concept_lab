@@ -9,6 +9,7 @@ LAB.addStrings("sk", {
   part: "Časť",
   chapterWord: "Kapitola",
   allChapters: "← Všetky kapitoly",
+  themeL: "Farebný režim", theme_auto: "Podľa systému", theme_light: "Svetlý", theme_dark: "Tmavý",
   tocLead: "Interaktívny sprievodca myšlienkami, ktoré stoja za dátovou pipeline. Každá kapitola má jeden mentálny model a prvky, ktoré môžete skúšať a rozbíjať. Práca s nástrojmi prichádza v laboratóriách.",
   statusReady: "Hotovo",
   quizReset: "Vynulovať odpovede",

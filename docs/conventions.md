@@ -38,3 +38,8 @@ Open `index.html` in a browser (works from disk), or run `npm run serve` and vis
 
 ## Quiz answer order
 Write each quiz question with the correct answer first (`a: 0`). `LAB.makeQuiz` shuffles the options when the page loads and again on Reset, and keeps the order when the language changes. Do not write options that refer to their position ("all of the above").
+
+## Colour theme
+- `theme.css` defines light and dark tokens. Auto follows the system; `LAB.setTheme("light"|"dark"|"auto")` overrides it and saves the choice in `localStorage` (`lab.theme`).
+- The switch is injected into `.top` by `LAB.syncTheme()`, so chapters need no markup for it. Every `index.html` has a small script in `<head>` that applies the saved theme before the page paints (the template has it).
+- Use theme variables only. For text on an accent or status colour, use `var(--accent-ink)`, not `#fff`.

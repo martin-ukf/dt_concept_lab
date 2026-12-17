@@ -9,6 +9,7 @@ LAB.addStrings("en", {
   part: "Part",
   chapterWord: "Chapter",
   allChapters: "← All chapters",
+  themeL: "Colour theme", theme_auto: "Match system", theme_light: "Light", theme_dark: "Dark",
   tocLead: "An interactive guide to the ideas behind a data pipeline. Each chapter has one mental model and widgets you can poke and break. The hands-on tools come in the labs.",
   statusReady: "Ready",
   quizReset: "Reset answers",

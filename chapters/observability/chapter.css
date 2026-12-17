@@ -78,7 +78,7 @@ table.vh tr.new td{background:color-mix(in srgb,var(--good) 14%,var(--surface))}
 .lc.sel{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .lmap.up .lc.hit{border-color:var(--accent);color:var(--ink);background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
 .lmap.down .lc.hit{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
-.lmap.down .lc.sel{background:var(--bad);border-color:var(--bad);color:#fff}
+.lmap.down .lc.sel{background:var(--bad);border-color:var(--bad);color:var(--accent-ink)}
 .lst{list-style:none;padding:0;margin:6px 0 0;font:500 13px var(--mono)}
 .lst li{padding:3px 0}
 .lst li.fa{color:var(--bad);font-weight:600}
