@@ -77,3 +77,9 @@ The Slovak column is **provisional**. Review it chapter by chapter and keep this
 | severity | závažnosť | provisional; central dictionary |
 | error / warn | error / warn | left in English |
 | freshness check | kontrola aktuálnosti | provisional |
+| change data capture (CDC) | zachytávanie zmien (CDC) | provisional; central dictionary |
+| watermark | watermark | left in English |
+| lookback window | okno spätného čítania | provisional; central dictionary |
+| full reload | úplné načítanie | provisional |
+| ghost row | duch (zmazaný riadok) | provisional; a deleted row still in the target |
+| stale row | zastaraný riadok | |

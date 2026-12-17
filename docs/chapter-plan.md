@@ -65,3 +65,8 @@ Decisions for `history-scd`: only Type 1 and Type 2 are modelled (Types 3 to 6 a
 - "What happens when a test fails?" stays a separate section 4, not merged into the incidents section.
 - Tests are shown as query text with results from a fixed rule table; no real SQL or dbt. Quarantining a duplicate removes only the extra copy; quarantining everything loses real sales, which the page shows as a revenue error.
 - Incidents reuse problems from earlier chapters (duplicates, missing customer, cents instead of euros).
+
+## Decisions for `incremental-cdc` (built)
+- Four methods (full reload, watermark on updated_at, watermark on id, log-based CDC) run over three days against a source with three awkward behaviours: a late commit, a silent bulk update and a hard delete.
+- Section 3 lets the student switch each behaviour on and off and add a one-day lookback to the timestamp method; the lookback links to `idempotency` (re-reading rows must be harmless).
+- Section 4 sorts four sources into the method that fits.

@@ -37,7 +37,7 @@ window.LAB_CHAPTERS = [
   {slug:"next-batch", part:"E", status:"ready",
    title:{en:"The next batch arrives", sk:"Prichádza ďalšia dávka"},
    model:{en:"Every incoming record is new, changed, a duplicate, or late.", sk:"Každý prichádzajúci záznam je nový, zmenený, duplikát alebo oneskorený."}},
-  {slug:"incremental-cdc", part:"E", status:"planned",
+  {slug:"incremental-cdc", part:"E", status:"ready",
    title:{en:"Incremental loading and change capture", sk:"Prírastkové načítanie a zachytávanie zmien"},
    model:{en:"A pipeline can only load what it can recognise as changed, so the way the source reports change decides what you can trust.", sk:"Pipeline môže načítať iba to, čo vie rozpoznať ako zmenené, preto spôsob, akým zdroj hlási zmeny, určuje, čomu možno veriť."}},
   {slug:"idempotency", part:"E", status:"ready",
