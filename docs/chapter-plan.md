@@ -75,3 +75,8 @@ Decisions for `history-scd`: only Type 1 and Type 2 are modelled (Types 3 to 6 a
 - One week, three jobs a day (load, transform, report). A "depends on past" switch makes each day's transform need the previous day's, so a failure cascades and a backfill must reach later days.
 - Retry prediction: 3 runs when days are independent, 11 with depends on past. Backfill lab: a rerun can fix, double (append instead of replace), leave stale or waste days. Raw data is kept, so no new load.
 - Section 4 separates the run time from the logical date (the day a run processes).
+
+## Decisions for `batch-streaming` (built)
+- Freshness need picks the simplest approach (daily, hourly, micro-batch, streaming); complexity is a rough 1-5 scale, not a measurement.
+- Event time versus processing time is shown on ten purchases in three arrival scenarios, with five-minute windows.
+- Allowed lateness is a separate section: waiting longer makes windows complete but later (4 minutes completes the late scenario).

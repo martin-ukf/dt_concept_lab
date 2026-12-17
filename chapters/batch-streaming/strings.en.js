@@ -1,0 +1,63 @@
+/* Strings for the "batch-streaming" chapter (English). */
+LAB.addStrings("en", {
+  title: "How fresh must the answer be?",
+  h1: "How fresh must the answer be?",
+  lead: "Batch, micro-batch and streaming are not three technologies to pick from. They are points on one line: the fresher the answer, the more you pay in complexity. Two questions decide the design: how stale may the answer be, and which clock puts the events in order.",
+  model: "Lower latency costs complexity, so ask how stale an answer may be, and which time the events are ordered by.",
+
+  s1t: "Pay only for the freshness you need",
+  s1i: "Each approach shows a new fact after a different delay. Choose how fresh the answer must be and see which approaches are fresh enough. The complexity is a rough scale, not a measurement.",
+  needL: "The answer may be at most this old:",
+  need_86400: "1 day", need_3600: "1 hour", need_900: "15 minutes", need_60: "1 minute", need_1: "1 second",
+  a_daily: "Daily batch", a_hourly: "Hourly batch", a_micro: "Micro-batch (every minute)", a_stream: "Streaming",
+  delayL: "new fact visible after",
+  cxL: "complexity",
+  d86400: "up to 1 day", d3600: "up to 1 hour", d60: "up to 1 minute", d1: "about 1 second",
+  tooSlow: "too slow", fresh: "fresh enough", simplest: "simplest that fits",
+  n1: "Choose the simplest approach that is fresh enough. A fresher one fits too, but you pay for freshness nobody uses.",
+
+  s2t: "Pick the approach",
+  s2i: "For each situation, choose the simplest approach that is fresh enough.",
+  c_n1: "A weekly sales report for the management.",
+  c_n2: "A dashboard of orders for the warehouse team. A 15-minute delay is fine.",
+  c_n3: "A card payment that must be checked for fraud before it is approved.",
+  c_n4: "A table of yesterday's finished orders, refreshed every hour so analysts see today's orders too.",
+  right: "Correct.", wrong: "Not quite. The simplest that fits is {c}.",
+  ce_n1: "A day-old answer is enough, so a daily batch is the simplest.",
+  ce_n2: "Fifteen minutes needs more than an hourly batch, and a micro-batch every minute is enough. Streaming would cost more for no gain.",
+  ce_n3: "The answer is needed within a moment, while the customer waits. Only streaming is fast enough.",
+  ce_n4: "The need is one hour, and an hourly batch gives exactly that.",
+  retry: "Try again",
+
+  s3t: "Two clocks",
+  s3i: "Ten purchases happened at minutes 0 to 9. Each one is a row that arrives some time later. The minute it happened is its <em>event time</em>. The minute it arrived is its <em>processing time</em>. Count purchases per five-minute window both ways.",
+  scenL: "How the events arrive:",
+  sc_inorder: "On time", sc_slight: "Slightly delayed", sc_late: "Some very late",
+  evH: "Purchase", evT: "Happened (minute)", prT: "Arrived (minute)", dlT: "Delay",
+  winH: "Window {a}–{b}", byEvent: "By event time", byProc: "By processing time", truthL: "what really happened",
+  n3a: "Events arrive on time, so the two clocks agree.",
+  n3b: "By event time, each window always has what really happened, whatever the order of arrival. By processing time, a delayed purchase is counted in the wrong window.",
+  n3c: "The processing-time count is easy, because a row is counted when it arrives. The event-time count is correct, but it needs to know how long to wait for late rows.",
+
+  s4t: "How long to wait for late events",
+  s4i: "A window by event time can only be reported when you believe all its events have arrived. Waiting is called <em>allowed lateness</em>. Use the late scenario above: choose how many minutes after a window ends you still accept events.",
+  latL: "Wait {n} minutes after the window ends",
+  winRes: "Window {a}–{b}",
+  countedL: "counted", ofL: "of", availL: "result at minute", dropL: "dropped:",
+  dropN: "purchase {d}",
+  completeL: "complete", partialL: "incomplete",
+  n4a: "Waiting longer makes the result more complete, and later. There is no free setting.",
+  n4b: "All windows are complete. The cost is that the last result appears at minute {m}.",
+  n4c: "Late events are dropped. Real systems also allow a correction later, which means the numbers someone already read can change.",
+
+  s5t: "Check yourself",
+  qs: [
+    {q: "A report is read once a day. What is the simplest approach that fits?", o: ["A daily batch", "Streaming", "A micro-batch every minute", "It needs a different kind of database"], a: 0, x: "The freshness need decides. A daily batch is the simplest, and anything fresher only adds cost."},
+    {q: "What is the main cost of lower latency?", o: ["More complexity to build and run", "Less accurate data", "Fewer rows can be processed", "It is only possible with columnar storage"], a: 0, x: "A fresher answer means a continuously running system, state, and handling of events that arrive out of order."},
+    {q: "What is the event time of a row?", o: ["When the thing happened", "When the row reached the pipeline", "When the row was written to the table", "When the report was refreshed"], a: 0, x: "Event time belongs to the thing that happened. The others are processing times."},
+    {q: "Why can counting by processing time give a wrong answer?", o: ["A delayed event lands in a later window than the one it belongs to", "Processing time is always later", "The counts always differ by one", "It drops events"], a: 0, x: "The window is chosen by the arrival time, so an event that arrives late is counted in the wrong window."},
+    {q: "You increase the allowed lateness. What happens?", o: ["Windows become more complete, and their results appear later", "Windows appear sooner and are more complete", "Results appear sooner but with fewer events", "Nothing changes for windows"], a: 0, x: "Waiting longer lets late events in, but delays the point at which the result is reported."}
+  ],
+  brT: "In your tools",
+  brP: "Spark Structured Streaming and Flink use the same ideas: windows by event time and a <em>watermark</em> that says how long to wait for late events, which is the allowed lateness you just set. A plain dbt model on a schedule is a batch, and running it every few minutes is a micro-batch. A message queue such as Kafka carries the events, and each event has its own timestamp, which is its event time."
+});
