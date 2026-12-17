@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two workloads, two shapes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/css/theme.css">
+<link rel="stylesheet" href="chapter.css">
+</head>
+<!-- data-chapter must equal the slug in chapters.js: it fills the "Part X · name" label. -->
+<body data-chapter="workloads">
+<div class="wrap">
+  <div class="top">
+    <span><a class="back" href="../../index.html" data-i18n="allChapters"></a><span class="eyebrow" id="eyebrow"></span></span>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lang-en" type="button" aria-pressed="true">EN</button>
+      <button id="lang-sk" type="button" aria-pressed="false">SK</button>
+    </div>
+  </div>
+  <h1 data-i18n="h1"></h1>
+  <p class="lead" data-i18n="lead"></p>
+  <div class="model"><b data-i18n="modelLabel"></b><p data-i18n="model"></p></div>
+
+  <section id="s1">
+    <h2 data-i18n="s1t"></h2>
+    <p class="intro" data-i18n="s1i"></p>
+    <div class="ctl"><fieldset><legend data-i18n="ll"></legend><div id="layOpts"></div></fieldset></div>
+    <div class="stack">
+      <div class="card" id="tblBox"><h3 data-i18n="tblT"></h3><p class="tlnote" data-i18n="selHint"></p><div class="tscroll"><table id="tbl"></table></div></div>
+      <div class="card" id="blkBox"><h3 data-i18n="blkT"></h3><div class="blocks" id="blks"></div></div>
+    </div>
+    <div class="notes" id="s1note"></div>
+  </section>
+
+  <section id="s2">
+    <h2 data-i18n="s2t"></h2>
+    <p class="intro" data-i18n="s2i"></p>
+    <div id="cases"></div>
+    <div class="scorebar"><span id="score"></span><button type="button" class="btn" id="resetPred" data-i18n="retry"></button></div>
+  </section>
+
+  <section id="s3">
+    <h2 data-i18n="s3t"></h2>
+    <p class="intro" data-i18n="s3i"></p>
+    <div class="card">
+      <div class="sliders">
+        <label><span id="rowsLbl"></span><input type="range" id="rowsSl" min="2" max="7" step="1" value="6"></label>
+        <label><span id="colsLbl"></span><input type="range" id="colsSl" min="6" max="40" step="1" value="12"></label>
+      </div>
+      <div class="ctl" style="margin:12px 0 0"><fieldset><legend data-i18n="ll"></legend><div id="opOpts"></div></fieldset></div>
+      <div id="bars"></div>
+    </div>
+    <div class="notes" id="s3note"></div>
+  </section>
+
+  <section id="s4">
+    <h2 data-i18n="s4t"></h2>
+    <p class="intro" data-i18n="s4i"></p>
+    <div class="ctl"><fieldset><legend data-i18n="wl"></legend><div id="wrOpts"></div></fieldset></div>
+    <div class="grid2" id="wrCards"></div>
+    <div class="notes" id="s4note"></div>
+  </section>
+
+  <section id="s5">
+    <h2 data-i18n="s5t"></h2>
+    <p class="intro" data-i18n="s5i"></p>
+    <div class="classify" id="reqs"></div>
+    <div class="scorebar"><span id="reqScore"></span><button type="button" class="btn" id="resetReq" data-i18n="retry"></button></div>
+  </section>
+
+  <section id="check">
+    <h2 data-i18n="s6t"></h2>
+    <div id="quiz"></div>
+    <div class="bridge"><h3 data-i18n="brT"></h3><p style="margin:0" data-i18n="brP"></p></div>
+    <p class="foot" data-i18n="foot"></p>
+  </section>
+</div>
+<script src="../../chapters.js"></script>
+<script src="../../shared/js/lab.js"></script>
+<script src="../../shared/js/widgets.js"></script>
+<script src="../../shared/js/terms.js"></script>
+<script src="../../shared/js/strings.en.js"></script>
+<script src="../../shared/js/strings.sk.js"></script>
+<script src="engine.js"></script>
+<script src="strings.en.js"></script>
+<script src="strings.sk.js"></script>
+<script src="chapter.js"></script>
+</body>
+</html>

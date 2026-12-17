@@ -10,7 +10,7 @@ window.LAB_PARTS = [
   {id:"F", en:"Serving and the bigger picture",     sk:"Obsluha dát a širší obraz"}
 ];
 window.LAB_CHAPTERS = [
-  {slug:"workloads", part:"A", status:"planned",
+  {slug:"workloads", part:"A", status:"ready",
    title:{en:"Two workloads, two shapes", sk:"Dve záťaže, dva tvary"},
    model:{en:"The same data is arranged differently depending on whether you write one row or read a million.", sk:"Tie isté dáta sa usporiadajú inak podľa toho, či zapisujete jeden riadok, alebo čítate milión."}},
   {slug:"data-shapes", part:"A", status:"planned",

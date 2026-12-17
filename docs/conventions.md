@@ -15,6 +15,7 @@
 | Colours, fonts, shared components | `shared/css/theme.css` |
 | Language, helpers, start-up | `shared/js/lab.js` |
 | Reusable widgets (self-check) | `shared/js/widgets.js` |
+| Translated terms used across chapters (`{$term}` placeholders) | `shared/js/terms.js` (load it after widgets.js in each page) |
 | Text used on several pages | `shared/js/strings.en.js`, `strings.sk.js` |
 | Chapter order, parts, titles | `chapters.js` (order of the array = chapter order) |
 | Chapter data and logic (testable) | `chapters/<slug>/engine.js` |

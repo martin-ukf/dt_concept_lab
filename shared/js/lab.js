@@ -14,10 +14,25 @@
     else if((navigator.language || "").toLowerCase().startsWith("sk")) LAB.lang = "sk";
   }catch(e){}
 
-  /* raw value (string, array or object) for the current language, falling back to English */
+  /* ---- term dictionary (shared/js/terms.js) ----
+     Strings may contain {$term} placeholders, e.g. "{$rowStore}" or "{$RowStore}" (capitalised).
+     They are replaced by the term for the current language, so a translation is changed in one place. */
+  LAB.terms = LAB.terms || {en:{}, sk:{}};
+  LAB.addTerms = (lang, obj) => Object.assign(LAB.terms[lang], obj);
+  const term = k => {
+    const lc = k.charAt(0).toLowerCase() + k.slice(1);
+    const v = LAB.terms[LAB.lang][lc] !== undefined ? LAB.terms[LAB.lang][lc] : LAB.terms.en[lc];
+    if(v === undefined) return "{$" + k + "}";
+    return k === lc ? v : v.charAt(0).toUpperCase() + v.slice(1);
+  };
+  const resolve = v => typeof v === "string" ? v.replace(/\{\$(\w+)\}/g, (m, k) => term(k))
+    : Array.isArray(v) ? v.map(resolve)
+    : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([a, b]) => [a, resolve(b)])) : v;
+
+  /* raw value (string, array or object) for the current language, falling back to English; terms resolved */
   LAB.raw = k => {
     const v = LAB.strings[LAB.lang][k];
-    return v !== undefined ? v : LAB.strings.en[k];
+    return resolve(v !== undefined ? v : LAB.strings.en[k]);
   };
   /* string with {placeholders} filled from vars */
   LAB.t = (k, vars) => {

@@ -42,3 +42,10 @@ The Slovak column is **provisional**. Review it chapter by chapter and keep this
 | restart / resume | reštart / pokračovanie | resume = continue after the last logged step |
 | delete and insert | zmazať a vložiť | |
 | daily total | denný súčet | |
+| row store | riadkové úložisko | confirmed; central dictionary `shared/js/terms.js` |
+| column store | stĺpcové úložisko | confirmed; central dictionary |
+| block | blok | confirmed; plural "bloky" is provisional |
+| transactional workload | transakčná záťaž | provisional |
+| analytical workload | analytická záťaž | provisional |
+
+**Central term dictionary.** Terms that appear in many sentences live in `shared/js/terms.js` and are used in strings as `{$rowStore}` (or `{$RowStore}` for a capital first letter). To change a translation, edit that one file; every chapter that uses the term follows. Only the base form is stored, so write Slovak sentences with the term in nominative or accusative, or in a label.

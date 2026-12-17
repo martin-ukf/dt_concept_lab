@@ -36,3 +36,8 @@ Decisions for the extended outline (December 2026):
 - Folded into existing chapters instead of becoming chapters: medallion architecture (bronze, silver, gold) as a "same idea, other names" panel in `layers`; reverse ETL as a closing section of `serving-performance` (ties to idempotency and freshness); lake vs warehouse vs lakehouse as a comparison in `alternative-shapes`.
 
 Decisions for `history-scd`: only Type 1 and Type 2 are modelled (Types 3 to 6 are not shown); a per-attribute decision section was added; late-arriving changes are left to `incremental-cdc` and `orchestration-backfill`. Validity periods are half-open: the end date belongs to the next row, as in dbt snapshots.
+
+## Decisions for `workloads` (built)
+- Simplified block model (12 values per block in the small table, 100 in the scale model); no compression, indexes or caching.
+- Slovak terms riadkové úložisko, stĺpcové úložisko and blok are confirmed and kept in the central dictionary `shared/js/terms.js`.
+- `data-shapes` section 4 (schema on write vs on read) stays distinct from the schema drift in `next-batch`.
