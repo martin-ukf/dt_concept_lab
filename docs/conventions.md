@@ -35,3 +35,6 @@ Chapter numbers are computed from the order of `LAB_CHAPTERS`. To renumber, move
 
 ## Running locally
 Open `index.html` in a browser (works from disk), or run `npm run serve` and visit http://localhost:8000.
+
+## Quiz answer order
+Write each quiz question with the correct answer first (`a: 0`). `LAB.makeQuiz` shuffles the options when the page loads and again on Reset, and keeps the order when the language changes. Do not write options that refer to their position ("all of the above").
