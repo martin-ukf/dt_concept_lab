@@ -13,7 +13,7 @@ window.LAB_CHAPTERS = [
   {slug:"workloads", part:"A", status:"ready",
    title:{en:"Two workloads, two shapes", sk:"Dve záťaže, dva tvary"},
    model:{en:"The same data is arranged differently depending on whether you write one row or read a million.", sk:"Tie isté dáta sa usporiadajú inak podľa toho, či zapisujete jeden riadok, alebo čítate milión."}},
-  {slug:"data-shapes", part:"A", status:"planned",
+  {slug:"data-shapes", part:"A", status:"ready",
    title:{en:"Data has shapes", sk:"Dáta majú tvar"},
    model:{en:"Structure is a property of the data, and it decides how much work you do before you can use it.", sk:"Štruktúra je vlastnosť dát a rozhoduje o tom, koľko práce treba urobiť, kým ich možno použiť."}},
   {slug:"layers", part:"B", status:"planned",

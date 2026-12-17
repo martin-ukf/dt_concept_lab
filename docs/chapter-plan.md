@@ -41,3 +41,8 @@ Decisions for `history-scd`: only Type 1 and Type 2 are modelled (Types 3 to 6 a
 - Simplified block model (12 values per block in the small table, 100 in the scale model); no compression, indexes or caching.
 - Slovak terms riadkové úložisko, stĺpcové úložisko and blok are confirmed and kept in the central dictionary `shared/js/terms.js`.
 - `data-shapes` section 4 (schema on write vs on read) stays distinct from the schema drift in `next-batch`.
+
+## Decisions for `data-shapes` (built)
+- Order 1001 in four shapes (CSV, nested JSON, JSON Lines, wide table); a fourth line is lost only in the wide table.
+- Flatten and explode: predict the row count, then an inner vs left unpack with an empty-list order (order 1004).
+- Schema on write vs on read stays distinct from the schema drift in `next-batch` (a bad value in a record, not a changed source column).

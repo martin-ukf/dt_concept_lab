@@ -49,3 +49,10 @@ The Slovak column is **provisional**. Review it chapter by chapter and keep this
 | analytical workload | analytická záťaž | provisional |
 
 **Central term dictionary.** Terms that appear in many sentences live in `shared/js/terms.js` and are used in strings as `{$rowStore}` (or `{$RowStore}` for a capital first letter). To change a translation, edit that one file; every chapter that uses the term follows. Only the base form is stored, so write Slovak sentences with the term in nominative or accusative, or in a label.
+| nested JSON | vnorený JSON | |
+| JSON Lines | JSON Lines | left in English |
+| wide table | široká tabuľka | |
+| flatten / explode | rozbaliť (explode) | provisional |
+| inner / left unpack | rozbalenie inner / left | provisional |
+| schema on write | schéma pri zápise | provisional |
+| schema on read | schéma pri čítaní | provisional |
