@@ -106,3 +106,15 @@ The Slovak column is **provisional**. Review it chapter by chapter and keep this
 | data lake / lakehouse | data lake / lakehouse | left in English |
 | lineage | lineage (pôvod dát) | provisional |
 | model-level / column-level lineage | lineage na úrovni modelov / stĺpcov | provisional |
+| semantic layer | sémantická vrstva | provisional |
+| metric | metrika | provisional |
+| freshness | aktuálnosť | provisional |
+| observability / monitoring | pozorovateľnosť / monitorovanie | provisional |
+| data test | dátový test | provisional |
+| alert / false alarm | upozornenie / falošný poplach | provisional |
+| personal data | osobné údaje | provisional |
+| sensitivity | citlivosť | provisional |
+| retention | retencia | provisional |
+| erasure request | žiadosť o vymazanie | provisional |
+| columnar / row file | stĺpcový / riadkový súbor | provisional |
+| partition | partícia | provisional |

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governance and personal data</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/css/theme.css">
+<link rel="stylesheet" href="chapter.css">
+</head>
+<!-- data-chapter must equal the slug in chapters.js: it fills the "Part X · name" label. -->
+<body data-chapter="governance">
+<div class="wrap">
+  <div class="top">
+    <span><a class="back" href="../../index.html" data-i18n="allChapters"></a><span class="eyebrow" id="eyebrow"></span></span>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lang-en" type="button" aria-pressed="true">EN</button>
+      <button id="lang-sk" type="button" aria-pressed="false">SK</button>
+    </div>
+  </div>
+  <h1 data-i18n="h1"></h1>
+  <p class="lead" data-i18n="lead"></p>
+  <div class="model"><b data-i18n="modelLabel"></b><p data-i18n="model"></p></div>
+
+  <section id="s1">
+    <h2 data-i18n="s1t"></h2>
+    <p class="intro" data-i18n="s1i"></p>
+    <div id="cases"></div>
+    <div class="scorebar"><span id="score"></span><button type="button" class="btn" id="resetPred" data-i18n="retry"></button></div>
+  </section>
+
+  <section id="s2">
+    <h2 data-i18n="s2t"></h2>
+    <p class="intro" data-i18n="s2i"></p>
+    <div class="card" id="repBox"><div id="builder"></div><div class="metrics" id="repMet"></div><p id="repWho" style="margin:12px 0 0"></p></div>
+    <div class="notes"><p data-i18n="n2"></p></div>
+  </section>
+
+  <section id="s3">
+    <h2 data-i18n="s3t"></h2>
+    <p class="intro" data-i18n="s3i"></p>
+    <h3 data-i18n="remPT"></h3><p class="intro" data-i18n="remQ"></p>
+    <div id="acase"></div>
+    <div class="card" id="erBox"><div id="places"></div><label class="opt"><input type="checkbox" id="reb"><span data-i18n="rebL"></span></label>
+      <p class="qline" style="margin-top:14px" data-i18n="remL"></p><ul class="lst" id="rem"></ul></div>
+    <div class="notes"><p data-i18n="n3"></p></div>
+  </section>
+
+  <section id="check">
+    <h2 data-i18n="s4t"></h2>
+    <div id="quiz"></div>
+    <div class="bridge"><h3 data-i18n="brT"></h3><p style="margin:0" data-i18n-html="brP"></p></div>
+    <p class="foot" data-i18n="foot"></p>
+  </section>
+</div>
+<script src="../../chapters.js"></script>
+<script src="../../shared/js/lab.js"></script>
+<script src="../../shared/js/widgets.js"></script>
+<script src="../../shared/js/terms.js"></script>
+<script src="../../shared/js/strings.en.js"></script>
+<script src="../../shared/js/strings.sk.js"></script>
+<script src="engine.js"></script>
+<script src="strings.en.js"></script>
+<script src="strings.sk.js"></script>
+<script src="chapter.js"></script>
+</body>
+</html>

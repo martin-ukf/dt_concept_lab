@@ -24,7 +24,7 @@ An interactive, bilingual (English and Slovak) guide to the ideas behind a data 
 - Visual style: tokens in `shared/css/theme.css` (light and dark). Chips carry a symbol and a label, never colour alone.
 
 ## Status and next steps
-- Ready: `workloads` (chapter 1), `data-shapes` (chapter 2), `layers` (chapter 3), `elt-and-cleaning` (chapter 4), `dependencies` (chapter 5), `data-quality` (chapter 6), `incremental-cdc` (chapter 10), `orchestration-backfill` (chapter 12), `batch-streaming` (chapter 13), `serving-performance` (chapter 14), `alternative-shapes` (chapter 15), `lineage` (chapter 16), `grain-and-star` (chapter 7 in the current order), `history-scd` (chapter 8), `next-batch` (chapter 9) and `idempotency` (chapter 11).
+- Ready: `workloads` (chapter 1), `data-shapes` (chapter 2), `layers` (chapter 3), `elt-and-cleaning` (chapter 4), `dependencies` (chapter 5), `data-quality` (chapter 6), `incremental-cdc` (chapter 10), `orchestration-backfill` (chapter 12), `batch-streaming` (chapter 13), `serving-performance` (chapter 14), `alternative-shapes` (chapter 15), `lineage` (chapter 16), `semantic-layer` (chapter 17), `observability` (chapter 18), `governance` (chapter 19), `file-formats-partitioning` (chapter 20), `grain-and-star` (chapter 7 in the current order), `history-scd` (chapter 8), `next-batch` (chapter 9) and `idempotency` (chapter 11).
 - Shared styles for option groups, shortcut buttons, live summary and notes now live in `shared/css/theme.css`.
-- Suggested next: Parts A to F are complete. Remaining are the optional chapters (`semantic-layer`, `observability`, `governance`, `file-formats-partitioning`), which are not yet requested.
+- Suggested next: all 20 chapters are built. Remaining work is review: Slovak terminology, chapter numbering, licence, and a read-through for tone and length.
 - Open decisions: licence (suggested MIT for code, CC BY-SA 4.0 for text), Slovak terminology, whether to turn on GitHub Pages.
