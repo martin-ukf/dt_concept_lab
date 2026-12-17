@@ -46,7 +46,7 @@ window.LAB_CHAPTERS = [
   {slug:"orchestration-backfill", part:"E", status:"ready",
    title:{en:"Orchestration and backfill", sk:"Orchestrácia a spätné dopočítanie (backfill)"},
    model:{en:"A schedule is a dependency graph over time: every run must be safe to retry, and a backfill is just many reruns.", sk:"Plán behov je graf závislostí v čase: každý beh musí byť bezpečné zopakovať a backfill je len veľa opakovaní."}},
-  {slug:"batch-streaming", part:"E", status:"planned",
+  {slug:"batch-streaming", part:"E", status:"ready",
    title:{en:"Batch, micro-batch and streaming", sk:"Dávkové, mikrodávkové a streamové spracovanie"},
    model:{en:"Lower latency costs complexity: the question is how stale an answer may be, and which time the data is ordered by.", sk:"Nižšia latencia stojí zložitosť: otázka znie, ako zastaraná smie byť odpoveď a podľa ktorého času sú údaje usporiadané."}},
   {slug:"serving-performance", part:"F", status:"planned",

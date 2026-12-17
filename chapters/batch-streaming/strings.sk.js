@@ -1,0 +1,63 @@
+/* Reťazce kapitoly „batch-streaming“ (slovensky). */
+LAB.addStrings("sk", {
+  title: "Ako čerstvá musí byť odpoveď?",
+  h1: "Ako čerstvá musí byť odpoveď?",
+  lead: "Dávkové, mikrodávkové a streamové spracovanie nie sú tri technológie na výber. Sú to body na jednej čiare: čím čerstvejšia odpoveď, tým viac platíte zložitosťou. Dizajn určujú dve otázky: ako zastaraná smie byť odpoveď a ktoré hodiny usporiadajú udalosti.",
+  model: "Nižšia latencia stojí zložitosť, preto sa pýtajte, ako zastaraná smie byť odpoveď a podľa ktorého času sú udalosti usporiadané.",
+
+  s1t: "Platte len za čerstvosť, ktorú potrebujete",
+  s1i: "Každý prístup ukáže nový fakt po inom oneskorení. Vyberte, ako čerstvá musí byť odpoveď, a pozrite sa, ktoré prístupy sú dosť čerstvé. Zložitosť je hrubá škála, nie meranie.",
+  needL: "Odpoveď môže byť najviac taká stará:",
+  need_86400: "1 deň", need_3600: "1 hodina", need_900: "15 minút", need_60: "1 minúta", need_1: "1 sekunda",
+  a_daily: "Denná dávka", a_hourly: "Hodinová dávka", a_micro: "Mikrodávka (každú minútu)", a_stream: "Streaming",
+  delayL: "nový fakt je viditeľný po",
+  cxL: "zložitosť",
+  d86400: "až 1 deň", d3600: "až 1 hodina", d60: "až 1 minúta", d1: "asi 1 sekunda",
+  tooSlow: "príliš pomalé", fresh: "dosť čerstvé", simplest: "najjednoduchšie, čo vyhovuje",
+  n1: "Vyberte najjednoduchší prístup, ktorý je dosť čerstvý. Čerstvejší tiež vyhovuje, ale platíte za čerstvosť, ktorú nikto nepoužije.",
+
+  s2t: "Vyberte prístup",
+  s2i: "Pre každú situáciu vyberte najjednoduchší prístup, ktorý je dosť čerstvý.",
+  c_n1: "Týždenný report tržieb pre vedenie.",
+  c_n2: "Dashboard objednávok pre tím skladu. Oneskorenie 15 minút je v poriadku.",
+  c_n3: "Platba kartou, ktorú treba skontrolovať na podvod skôr, než sa schváli.",
+  c_n4: "Tabuľka včera dokončených objednávok, obnovovaná každú hodinu, aby analytici videli aj dnešné objednávky.",
+  right: "Správne.", wrong: "Nie celkom. Najjednoduchší, čo vyhovuje, je {c}.",
+  ce_n1: "Stačí odpoveď starú deň, takže denná dávka je najjednoduchšia.",
+  ce_n2: "Pätnásť minút chce viac než hodinová dávka a stačí mikrodávka každú minútu. Streaming by stál viac bez zisku.",
+  ce_n3: "Odpoveď treba za okamih, kým zákazník čaká. Dosť rýchly je len streaming.",
+  ce_n4: "Potreba je jedna hodina a hodinová dávka dáva presne to.",
+  retry: "Skúsiť znova",
+
+  s3t: "Dvoje hodín",
+  s3i: "Desať nákupov sa stalo v minútach 0 až 9. Každý je riadok, ktorý dorazí o nejaký čas neskôr. Minúta, kedy sa stal, je jeho <em>čas udalosti</em>. Minúta, kedy dorazil, je jeho <em>čas spracovania</em>. Spočítajte nákupy v päťminútových oknách oboma spôsobmi.",
+  scenL: "Ako udalosti prichádzajú:",
+  sc_inorder: "Včas", sc_slight: "Mierne oneskorené", sc_late: "Niektoré veľmi neskoro",
+  evH: "Nákup", evT: "Stalo sa (minúta)", prT: "Dorazilo (minúta)", dlT: "Oneskorenie",
+  winH: "Okno {a}–{b}", byEvent: "Podľa času udalosti", byProc: "Podľa času spracovania", truthL: "čo sa naozaj stalo",
+  n3a: "Udalosti prichádzajú včas, takže obe hodiny sa zhodujú.",
+  n3b: "Podľa času udalosti má každé okno vždy to, čo sa naozaj stalo, nech sú udalosti prišli v akomkoľvek poradí. Podľa času spracovania sa oneskorený nákup počíta v nesprávnom okne.",
+  n3c: "Počet podľa času spracovania je jednoduchý, lebo riadok sa počíta, keď dorazí. Počet podľa času udalosti je správny, ale musí vedieť, ako dlho čakať na neskoré riadky.",
+
+  s4t: "Ako dlho čakať na neskoré udalosti",
+  s4i: "Okno podľa času udalosti sa dá nahlásiť, až keď veríte, že dorazili všetky jeho udalosti. Čakanie sa volá <em>povolené oneskorenie</em> (allowed lateness). Použite scenár s neskorými udalosťami vyššie: vyberte, koľko minút po konci okna ešte udalosti prijímate.",
+  latL: "Čakať {n} minút po konci okna",
+  winRes: "Okno {a}–{b}",
+  countedL: "započítané", ofL: "z", availL: "výsledok v minúte", dropL: "vypustené:",
+  dropN: "nákup {d}",
+  completeL: "úplné", partialL: "neúplné",
+  n4a: "Dlhšie čakanie robí výsledok úplnejším a neskorším. Neexistuje nastavenie zadarmo.",
+  n4b: "Všetky okná sú úplné. Cena je, že posledný výsledok sa objaví v minúte {m}.",
+  n4c: "Neskoré udalosti sa vypúšťajú. Skutočné systémy dovolia aj neskoršiu opravu, čo znamená, že čísla, ktoré už niekto čítal, sa môžu zmeniť.",
+
+  s5t: "Skontrolujte sa",
+  qs: [
+    {q: "Report sa číta raz za deň. Aký je najjednoduchší prístup, ktorý vyhovuje?", o: ["Denná dávka", "Streaming", "Mikrodávka každú minútu", "Potrebuje iný druh databázy"], a: 0, x: "Rozhoduje potreba čerstvosti. Denná dávka je najjednoduchšia a čokoľvek čerstvejšie len pridá náklady."},
+    {q: "Aká je hlavná cena nižšej latencie?", o: ["Viac zložitosti pri budovaní a prevádzke", "Menej presné dáta", "Dá sa spracovať menej riadkov", "Je možná len so stĺpcovým úložiskom"], a: 0, x: "Čerstvejšia odpoveď znamená nepretržite bežiaci systém, stav a spracovanie udalostí, ktoré prichádzajú mimo poradia."},
+    {q: "Čo je čas udalosti riadku?", o: ["Kedy sa vec stala", "Kedy riadok dorazil do pipeline", "Kedy sa riadok zapísal do tabuľky", "Kedy sa report obnovil"], a: 0, x: "Čas udalosti patrí veci, ktorá sa stala. Ostatné sú časy spracovania."},
+    {q: "Prečo môže počítanie podľa času spracovania dať zlú odpoveď?", o: ["Oneskorená udalosť pristane v neskoršom okne, než do ktorého patrí", "Čas spracovania je vždy neskorší", "Počty sa vždy líšia o jedna", "Vypúšťa udalosti"], a: 0, x: "Okno sa vyberá podľa času príchodu, takže udalosť, ktorá príde neskoro, sa počíta v nesprávnom okne."},
+    {q: "Zvýšite povolené oneskorenie. Čo sa stane?", o: ["Okná sú úplnejšie a ich výsledky sa objavia neskôr", "Okná sa objavia skôr a sú úplnejšie", "Výsledky sa objavia skôr, ale s menším počtom udalostí", "Pre okná sa nič nezmení"], a: 0, x: "Dlhšie čakanie pustí dnu neskoré udalosti, ale oddiali okamih, kedy sa výsledok nahlási."}
+  ],
+  brT: "Vo vašich nástrojoch",
+  brP: "Spark Structured Streaming a Flink používajú rovnaké myšlienky: okná podľa času udalosti a <em>watermark</em>, ktorý určuje, ako dlho čakať na neskoré udalosti, čo je povolené oneskorenie, ktoré ste práve nastavili. Obyčajný dbt model na rozvrhu je dávka a jeho spúšťanie každých pár minút je mikrodávka. Správy prenáša fronta ako Kafka a každá udalosť má vlastnú časovú pečiatku, čo je jej čas udalosti."
+});

@@ -90,3 +90,8 @@ The Slovak column is **provisional**. Review it chapter by chapter and keep this
 | logical date / data interval | logický dátum / dátový interval | provisional |
 | depends on past | depends on past | left in English (Airflow setting) |
 | skipped job | preskočená úloha | |
+| event time | čas udalosti | provisional |
+| processing time | čas spracovania | provisional |
+| micro-batch | mikrodávka | provisional |
+| window | okno | provisional |
+| allowed lateness / watermark | povolené oneskorenie / watermark | provisional |
