@@ -24,7 +24,7 @@ An interactive, bilingual (English and Slovak) guide to the ideas behind a data 
 - Visual style: tokens in `shared/css/theme.css` (light and dark). Chips carry a symbol and a label, never colour alone.
 
 ## Status and next steps
-- Ready: `workloads` (chapter 1), `data-shapes` (chapter 2), `layers` (chapter 3), `elt-and-cleaning` (chapter 4), `grain-and-star` (chapter 7 in the current order), `history-scd` (chapter 8), `next-batch` (chapter 9) and `idempotency` (chapter 11).
+- Ready: `workloads` (chapter 1), `data-shapes` (chapter 2), `layers` (chapter 3), `elt-and-cleaning` (chapter 4), `dependencies` (chapter 5), `grain-and-star` (chapter 7 in the current order), `history-scd` (chapter 8), `next-batch` (chapter 9) and `idempotency` (chapter 11).
 - Shared styles for option groups, shortcut buttons, live summary and notes now live in `shared/css/theme.css`.
-- Suggested next: `dependencies`, `data-quality`. Terms shared across chapters go in `shared/js/terms.js`. The outline now also holds `incremental-cdc`, `orchestration-backfill` and `batch-streaming` (planned) and four optional chapters; see `docs/chapter-plan.md`.
+- Suggested next: `data-quality`. Terms shared across chapters go in `shared/js/terms.js`. The outline now also holds `incremental-cdc`, `orchestration-backfill` and `batch-streaming` (planned) and four optional chapters; see `docs/chapter-plan.md`.
 - Open decisions: licence (suggested MIT for code, CC BY-SA 4.0 for text), Slovak terminology, whether to turn on GitHub Pages.

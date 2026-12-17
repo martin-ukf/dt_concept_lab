@@ -14,7 +14,11 @@ LAB.addTerms("en", {
   rawLayer: "raw layer",
   stagingLayer: "staging layer",
   martsLayer: "marts layer",
-  quarantine: "quarantine"
+  quarantine: "quarantine",
+  dependency: "dependency",
+  dependencyGraph: "dependency graph",
+  upstreamModels: "upstream models",
+  downstreamModels: "downstream models"
 });
 LAB.addTerms("sk", {
   rowStore: "riadkové úložisko",        /* confirmed */
@@ -26,5 +30,9 @@ LAB.addTerms("sk", {
   rawLayer: "surová vrstva",             /* provisional */
   stagingLayer: "staging vrstva",       /* provisional */
   martsLayer: "vrstva martov",          /* provisional */
-  quarantine: "karanténa"               /* provisional */
+  quarantine: "karanténa",              /* provisional */
+  dependency: "závislosť",              /* provisional */
+  dependencyGraph: "graf závislostí",   /* provisional */
+  upstreamModels: "vstupné modely",     /* provisional */
+  downstreamModels: "následné modely"   /* provisional */
 });

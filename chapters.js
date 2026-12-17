@@ -22,7 +22,7 @@ window.LAB_CHAPTERS = [
   {slug:"elt-and-cleaning", part:"B", status:"ready",
    title:{en:"ELT and cleaning decisions", sk:"ELT a rozhodnutia pri čistení"},
    model:{en:"Where the work happens decides what survives, and every cleaning rule is a business decision.", sk:"Miesto, kde sa práca robí, rozhoduje o tom, čo zostane zachované, a každé pravidlo čistenia je obchodné rozhodnutie."}},
-  {slug:"dependencies", part:"C", status:"planned",
+  {slug:"dependencies", part:"C", status:"ready",
    title:{en:"Dependencies and materialization", sk:"Závislosti a materializácia"},
    model:{en:"A transformation pipeline is a graph: ref() is an edge, and build order follows from it.", sk:"Transformačná pipeline je graf: ref() je hrana a poradie zostavenia z neho vyplýva."}},
   {slug:"data-quality", part:"C", status:"planned",

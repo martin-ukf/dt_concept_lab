@@ -65,3 +65,10 @@ The Slovak column is **provisional**. Review it chapter by chapter and keep this
 | refund | refundácia | provisional |
 | duplicate row | duplicitný riadok | |
 | default value | predvolená hodnota | |
+| dependency | závislosť | provisional; central dictionary |
+| dependency graph (DAG) | graf závislostí (DAG) | provisional; DAG left in English |
+| upstream models | vstupné modely | provisional; central dictionary |
+| downstream models | následné modely | provisional; central dictionary |
+| circular dependency | kruhová závislosť | provisional |
+| view / table (materialization) | view / tabuľka | "view" left in English |
+| refresh | obnovenie | provisional |

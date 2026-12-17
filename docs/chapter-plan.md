@@ -55,3 +55,8 @@ Decisions for `history-scd`: only Type 1 and Type 2 are modelled (Types 3 to 6 a
 - The "quarantine or drop" comparison is a toggle inside the cleaning lab (section 3), not a separate section.
 - Cleaning is a fixed rule table, not real SQL. For the negative quantity, "fix as a return" and "quarantine" are both sound; "drop" is marked as changing the numbers.
 - Rule change in section 2: the source keeps only the latest day, so ETL can rebuild 1 of 3 days and ELT all 3.
+
+## Decisions for `dependencies` (built)
+- "View or table" stays a separate section 4, not a toggle in the graph section.
+- Costs are made-up units. A table is read at cost 1 and rebuilt at each refresh; a view is recomputed with its whole chain on every read.
+- Section 3 offers three added dependencies: two create a cycle, one is harmless. Removing the newly added edge is the sound repair; cutting a real edge breaks the loop but the page marks it as wrong.
