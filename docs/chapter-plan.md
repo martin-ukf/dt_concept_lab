@@ -46,3 +46,7 @@ Decisions for `history-scd`: only Type 1 and Type 2 are modelled (Types 3 to 6 a
 - Order 1001 in four shapes (CSV, nested JSON, JSON Lines, wide table); a fourth line is lost only in the wide table.
 - Flatten and explode: predict the row count, then an inner vs left unpack with an empty-list order (order 1004).
 - Schema on write vs on read stays distinct from the schema drift in `next-batch` (a bad value in a record, not a changed source column).
+
+## Decisions for `layers` (built)
+- Medallion names are a toggle inside section 1, not a separate section.
+- Section 3 was reworked into six changes (two loud, two silent, two harmless). The student predicts what happens and where the edit goes; a graph shows the effect in a one-script and in a layered design. No SQL is simulated.

@@ -1,0 +1,43 @@
+/* Styles for the "layers" chapter only. */
+.card{min-width:0}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
+@media (max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.flow{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+.flow .st{flex:1 1 120px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--surface);font:500 13px var(--mono);text-align:center}
+.flow .st.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+.flow .ar{align-self:center;color:var(--muted)}
+.info dl{margin:0;display:grid;gap:10px}
+.info dt{font:500 12px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.info dd{margin:0;font-size:15px}
+.classify{display:grid;gap:10px}
+.crow{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.chead{margin-bottom:8px;font-size:15px;font-weight:500}
+.cbtns{display:flex;flex-wrap:wrap;gap:8px}
+.cbtns button{font:500 13px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 11px;border-radius:8px;cursor:pointer}
+.cbtns button:hover{border-color:var(--accent)}
+.cbtns button.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--surface))}
+.cbtns button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.cfb{margin:8px 0 0;font-size:14px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.scorebar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px;font:500 14px var(--mono)}
+.sl{display:grid;gap:6px;font:500 14px var(--mono)}.sl input{width:100%;accent-color:var(--accent)}
+.metrics{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.metric{border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:96px}
+.metric b{display:block;font:600 26px var(--mono)}
+.metric span{font:500 12px var(--mono);color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips .pill{background:color-mix(in srgb,var(--bad) 8%,var(--surface))}
+.chips .pill.ok{background:color-mix(in srgb,var(--good) 12%,var(--surface))}
+.graph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gcol{display:grid;gap:6px;min-width:0}
+.gn{border:1px solid var(--line);border-radius:8px;padding:5px 10px;font:500 12px var(--mono);background:var(--surface);white-space:nowrap}
+.gn.base{background:color-mix(in srgb,var(--muted) 14%,var(--surface))}
+.gn.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.gn.silent{border-color:var(--changed);background:color-mix(in srgb,var(--changed) 14%,var(--surface))}
+.gn.fix{border-width:2px;border-color:var(--accent)}
+.ar{color:var(--muted)}
+.qgrp{font:500 12px var(--mono);color:var(--muted);margin:8px 0 4px}
+.cbtns button.pick{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+.cbtns button:disabled{cursor:default}
+.crow.focus{border-color:var(--accent)}
+.linkbtn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline dotted;text-underline-offset:3px}
+@media (max-width:520px){.gn{white-space:normal}}
