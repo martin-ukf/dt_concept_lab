@@ -1,0 +1,53 @@
+/* Styles for the "dependencies" chapter only. */
+.card{min-width:0}
+.c-warn{--c:var(--changed)}
+.runs{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.runs li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:500 13px var(--mono);background:var(--surface)}
+.runs li .nm{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+.runs li button{font:500 13px var(--mono);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:2px 8px;cursor:pointer}
+.runs li button:hover:not(:disabled){border-color:var(--accent)}
+.runs li button:disabled{opacity:.35;cursor:default}
+.graph{display:flex;gap:18px;flex-wrap:wrap;align-items:stretch}
+.gcol{display:grid;gap:8px;align-content:start;min-width:0}
+.gcol h4{margin:0;font:500 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.gn{font:500 12px var(--mono);border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--surface);color:var(--ink);cursor:pointer;text-align:left}
+.gn:hover{border-color:var(--accent)}
+.gn.sel{border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.gn.up{border-color:var(--new);background:color-mix(in srgb,var(--new) 12%,var(--surface))}
+.gn.down{border-color:var(--changed);background:color-mix(in srgb,var(--changed) 14%,var(--surface))}
+.gn.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.selinfo{margin-top:12px;font-size:14px}
+.selinfo p{margin:4px 0}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.case .qline{font-weight:600;margin:0 0 8px}
+.case .choices{display:flex;flex-wrap:wrap;gap:8px}
+.case .choices button{font:500 14px var(--mono);min-width:52px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer}
+.case .choices button:hover:not(:disabled){border-color:var(--accent)}
+.case .choices button:disabled{cursor:default;opacity:.55}
+.case .choices button.pick{opacity:1;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+.case .fb{margin-top:10px;font-size:14px}
+.case .fb .verdict{font-weight:600}.case .fb .verdict.good{color:var(--good)}.case .fb .verdict.bad{color:var(--bad)}
+.case .fb p{margin:4px 0 0;color:var(--muted);max-width:70ch}
+.scorebar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px;font:500 14px var(--mono)}
+.cbtns{display:flex;flex-wrap:wrap;gap:8px}
+.cbtns button{font:500 13px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 11px;border-radius:8px;cursor:pointer;text-align:left}
+.cbtns button:hover{border-color:var(--accent)}
+.cbtns button.pick{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+.cbtns button.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--surface))}
+.cbtns button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+#cycOut p{margin:6px 0;max-width:72ch}
+.errline{font:500 13px var(--mono);color:var(--bad)}
+.matrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font:500 13px var(--mono)}
+.matrow:last-child{border-bottom:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:500 12px var(--mono);border:0;background:var(--surface);color:var(--muted);padding:5px 12px;cursor:pointer}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:700px){.sliders{grid-template-columns:minmax(0,1fr)}}
+.sliders label{display:grid;gap:6px;font:500 14px var(--mono)}
+.sliders input{width:100%;accent-color:var(--accent)}
+.metrics{display:flex;gap:12px;flex-wrap:wrap}
+.metric{border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:110px;background:var(--surface)}
+.metric b{display:block;font:600 22px var(--mono)}
+.metric span{font:500 12px var(--mono);color:var(--muted)}
