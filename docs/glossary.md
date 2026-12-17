@@ -56,3 +56,12 @@ The Slovak column is **provisional**. Review it chapter by chapter and keep this
 | inner / left unpack | rozbalenie inner / left | provisional |
 | schema on write | schéma pri zápise | provisional |
 | schema on read | schéma pri čítaní | provisional |
+| raw layer | surová vrstva | provisional; central dictionary |
+| staging layer | staging vrstva | provisional; central dictionary |
+| marts layer | vrstva martov | provisional; central dictionary |
+| medallion (bronze, silver, gold) | medallion (bronze, silver, gold) | left in English |
+| ETL / ELT | ETL / ELT | left in English |
+| quarantine | karanténa | provisional; central dictionary |
+| refund | refundácia | provisional |
+| duplicate row | duplicitný riadok | |
+| default value | predvolená hodnota | |

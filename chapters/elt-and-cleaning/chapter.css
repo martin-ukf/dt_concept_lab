@@ -1,0 +1,39 @@
+/* Styles for the "elt-and-cleaning" chapter only. */
+.card{min-width:0}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.flow{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+.flow .st{flex:1 1 120px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--surface);font:500 13px var(--mono);text-align:center}
+.flow .ar{align-self:center;color:var(--muted)}
+.tl2{font:500 13px var(--mono);margin:0 0 8px;color:var(--muted)}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.case .qline{font-weight:600;margin:0 0 8px}
+.case .choices{display:flex;flex-wrap:wrap;gap:8px}
+.case .choices button{font:500 14px var(--mono);min-width:52px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer}
+.case .choices button:hover:not(:disabled){border-color:var(--accent)}
+.case .choices button:disabled{cursor:default;opacity:.55}
+.case .choices button.pick{opacity:1;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+.case .fb{margin-top:10px;font-size:14px}
+.case .fb .verdict{font-weight:600}.case .fb .verdict.good{color:var(--good)}.case .fb .verdict.bad{color:var(--bad)}
+.case .fb p{margin:4px 0 0;color:var(--muted);max-width:70ch}
+.days{display:flex;gap:6px;margin:8px 0}
+.days .pill{font-size:12px}
+.scorebar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px;font:500 14px var(--mono)}
+.classify{display:grid;gap:10px}
+.crow{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.chead{margin-bottom:6px;font-size:15px;font-weight:500}
+.rdata{font:400 12px var(--mono);color:var(--muted);margin-bottom:8px;overflow-wrap:anywhere}
+.cbtns{display:flex;flex-wrap:wrap;gap:8px}
+.cbtns button{font:500 13px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 11px;border-radius:8px;cursor:pointer}
+.cbtns button:hover{border-color:var(--accent)}
+.cbtns button.pick.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--surface))}
+.cbtns button.pick.warn{border-color:var(--changed);background:color-mix(in srgb,var(--changed) 14%,var(--surface))}
+.cbtns button.pick.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.c-warn{--c:var(--changed)}
+.cfb{margin:8px 0 0;font-size:14px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.metrics{display:flex;gap:12px;flex-wrap:wrap}
+.metric{border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:96px;background:var(--surface)}
+.metric b{display:block;font:600 22px var(--mono)}
+.metric span{font:500 12px var(--mono);color:var(--muted)}
+#monOut{margin-top:10px}
+#monOut p{margin:6px 0}

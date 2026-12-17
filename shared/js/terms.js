@@ -10,7 +10,11 @@ LAB.addTerms("en", {
   block: "block",
   blocks: "blocks",
   transactionalWorkload: "transactional workload",
-  analyticalWorkload: "analytical workload"
+  analyticalWorkload: "analytical workload",
+  rawLayer: "raw layer",
+  stagingLayer: "staging layer",
+  martsLayer: "marts layer",
+  quarantine: "quarantine"
 });
 LAB.addTerms("sk", {
   rowStore: "riadkové úložisko",        /* confirmed */
@@ -18,5 +22,9 @@ LAB.addTerms("sk", {
   block: "blok",                        /* confirmed */
   blocks: "bloky",                      /* plural of the confirmed term */
   transactionalWorkload: "transakčná záťaž",
-  analyticalWorkload: "analytická záťaž"
+  analyticalWorkload: "analytická záťaž",
+  rawLayer: "surová vrstva",             /* provisional */
+  stagingLayer: "staging vrstva",       /* provisional */
+  martsLayer: "vrstva martov",          /* provisional */
+  quarantine: "karanténa"               /* provisional */
 });
