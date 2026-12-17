@@ -80,3 +80,12 @@ Decisions for `history-scd`: only Type 1 and Type 2 are modelled (Types 3 to 6 a
 - Freshness need picks the simplest approach (daily, hourly, micro-batch, streaming); complexity is a rough 1-5 scale, not a measurement.
 - Event time versus processing time is shown on ten purchases in three arrival scenarios, with five-minute windows.
 - Allowed lateness is a separate section: waiting longer makes windows complete but later (4 minutes completes the late scenario).
+
+## Decisions for `serving-performance` (built)
+- Cost is counted in blocks read: scan, index and column read, with a small penalty for rebuilding whole rows from columns. Views and stored tables are compared in one section (a view stores nothing, a stored table pays per rebuild); reverse ETL closes the chapter with insert versus upsert.
+
+## Decisions for `alternative-shapes` (built)
+- Five shapes of one dataset (star, snowflake, wide table, Data Vault, feature table). Data Vault has a full panel in section 1 (hub, link, satellite and a history demo). Data Mesh is one card in section 3. Lake, warehouse and lakehouse is a short comparison table in section 4.
+
+## Decisions for `lineage` (built)
+- Column-level graph over a small dbt-style project. Section 2 (impact of a change) and section 3 (model-level versus column-level) are kept separate, because the over-reporting contrast is the lesson.

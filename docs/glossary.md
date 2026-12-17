@@ -95,3 +95,14 @@ The Slovak column is **provisional**. Review it chapter by chapter and keep this
 | micro-batch | mikrodávka | provisional |
 | window | okno | provisional |
 | allowed lateness / watermark | povolené oneskorenie / watermark | provisional |
+| index (database) | index | left in English |
+| stored result / materialised view | uložený výsledok / materializovaný pohľad | provisional |
+| reverse ETL | reverse ETL | left in English |
+| upsert | upsert | left in English |
+| snowflake schema | snehová vločka | provisional |
+| wide table | široká tabuľka | provisional |
+| hub / link / satellite (Data Vault) | hub / link / satelit | provisional |
+| feature table | feature tabuľka | provisional |
+| data lake / lakehouse | data lake / lakehouse | left in English |
+| lineage | lineage (pôvod dát) | provisional |
+| model-level / column-level lineage | lineage na úrovni modelov / stĺpcov | provisional |
