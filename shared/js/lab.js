@@ -69,9 +69,34 @@
     const en = document.getElementById("lang-en"), sk = document.getElementById("lang-sk");
     if(en) en.setAttribute("aria-pressed", LAB.lang === "en");
     if(sk) sk.setAttribute("aria-pressed", LAB.lang === "sk");
+    LAB.syncTheme();
     const ey = document.getElementById("eyebrow");
     const info = ey && chapterInfo();
     if(info) ey.textContent = LAB.t("part") + " " + info.partLetter + " · " + info.part[LAB.lang];
+  };
+
+  /* ---- theme: Auto follows the system; Light and Dark override it (saved in the browser) ---- */
+  LAB.theme = () => { try{ const v = localStorage.getItem("lab.theme"); return v === "light" || v === "dark" ? v : "auto"; }catch(e){ return "auto"; } };
+  LAB.setTheme = v => {
+    try{ if(v === "auto") localStorage.removeItem("lab.theme"); else localStorage.setItem("lab.theme", v); }catch(e){}
+    if(v === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", v);
+    LAB.syncTheme();
+  };
+  LAB.syncTheme = () => {
+    let box = document.getElementById("theme-switch");
+    if(!box){
+      const lang = document.querySelector(".top .lang");
+      if(!lang) return;
+      box = document.createElement("div");
+      box.id = "theme-switch"; box.className = "lang theme"; box.setAttribute("role", "group");
+      box.innerHTML = ["auto", "light", "dark"].map(k => "<button type='button' data-theme-opt='" + k + "'>" + ({auto: "◐", light: "☀", dark: "☾"})[k] + "</button>").join("");
+      box.addEventListener("click", e => { const b = e.target.closest("button[data-theme-opt]"); if(b) LAB.setTheme(b.dataset.themeOpt); });
+      const right = document.createElement("span"); right.className = "tools";
+      lang.parentNode.insertBefore(right, lang); right.appendChild(box); right.appendChild(lang);
+    }
+    box.setAttribute("aria-label", LAB.t("themeL"));
+    const cur = LAB.theme();
+    box.querySelectorAll("button").forEach(b => { const k = b.dataset.themeOpt; b.setAttribute("aria-pressed", k === cur); b.title = b.ariaLabel = LAB.t("theme_" + k); });
   };
 
   /* ---- start-up: bind the EN/SK switch, then render now and on every language change ---- */
