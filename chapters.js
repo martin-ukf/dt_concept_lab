@@ -25,7 +25,7 @@ window.LAB_CHAPTERS = [
   {slug:"dependencies", part:"C", status:"ready",
    title:{en:"Dependencies and materialization", sk:"Závislosti a materializácia"},
    model:{en:"A transformation pipeline is a graph: ref() is an edge, and build order follows from it.", sk:"Transformačná pipeline je graf: ref() je hrana a poradie zostavenia z neho vyplýva."}},
-  {slug:"data-quality", part:"C", status:"planned",
+  {slug:"data-quality", part:"C", status:"ready",
    title:{en:"Data quality as executable claims", sk:"Kvalita dát ako spustiteľné tvrdenia"},
    model:{en:"A test is a query that returns the rows that violate a claim.", sk:"Test je dopyt, ktorý vráti riadky porušujúce dané tvrdenie."}},
   {slug:"grain-and-star", part:"D", status:"ready",

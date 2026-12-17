@@ -60,3 +60,8 @@ Decisions for `history-scd`: only Type 1 and Type 2 are modelled (Types 3 to 6 a
 - "View or table" stays a separate section 4, not a toggle in the graph section.
 - Costs are made-up units. A table is read at cost 1 and rebuilt at each refresh; a view is recomputed with its whole chain on every read.
 - Section 3 offers three added dependencies: two create a cycle, one is harmless. Removing the newly added edge is the sound repair; cutting a real edge breaks the loop but the page marks it as wrong.
+
+## Decisions for `data-quality` (built)
+- "What happens when a test fails?" stays a separate section 4, not merged into the incidents section.
+- Tests are shown as query text with results from a fixed rule table; no real SQL or dbt. Quarantining a duplicate removes only the extra copy; quarantining everything loses real sales, which the page shows as a revenue error.
+- Incidents reuse problems from earlier chapters (duplicates, missing customer, cents instead of euros).

@@ -72,3 +72,8 @@ The Slovak column is **provisional**. Review it chapter by chapter and keep this
 | circular dependency | kruhová závislosť | provisional |
 | view / table (materialization) | view / tabuľka | "view" left in English |
 | refresh | obnovenie | provisional |
+| data test | dátový test | |
+| violating rows | porušujúce riadky | provisional; central dictionary |
+| severity | závažnosť | provisional; central dictionary |
+| error / warn | error / warn | left in English |
+| freshness check | kontrola aktuálnosti | provisional |
