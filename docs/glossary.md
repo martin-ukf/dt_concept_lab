@@ -83,3 +83,10 @@ The Slovak column is **provisional**. Review it chapter by chapter and keep this
 | full reload | úplné načítanie | provisional |
 | ghost row | duch (zmazaný riadok) | provisional; a deleted row still in the target |
 | stale row | zastaraný riadok | |
+| schedule | rozvrh | provisional |
+| orchestration | orchestrácia | provisional |
+| backfill | backfill | left in English |
+| retry | zopakovanie (retry) | provisional |
+| logical date / data interval | logický dátum / dátový interval | provisional |
+| depends on past | depends on past | left in English (Airflow setting) |
+| skipped job | preskočená úloha | |

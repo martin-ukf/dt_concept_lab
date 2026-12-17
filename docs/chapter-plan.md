@@ -70,3 +70,8 @@ Decisions for `history-scd`: only Type 1 and Type 2 are modelled (Types 3 to 6 a
 - Four methods (full reload, watermark on updated_at, watermark on id, log-based CDC) run over three days against a source with three awkward behaviours: a late commit, a silent bulk update and a hard delete.
 - Section 3 lets the student switch each behaviour on and off and add a one-day lookback to the timestamp method; the lookback links to `idempotency` (re-reading rows must be harmless).
 - Section 4 sorts four sources into the method that fits.
+
+## Decisions for `orchestration-backfill` (built)
+- One week, three jobs a day (load, transform, report). A "depends on past" switch makes each day's transform need the previous day's, so a failure cascades and a backfill must reach later days.
+- Retry prediction: 3 runs when days are independent, 11 with depends on past. Backfill lab: a rerun can fix, double (append instead of replace), leave stale or waste days. Raw data is kept, so no new load.
+- Section 4 separates the run time from the logical date (the day a run processes).
