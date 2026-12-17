@@ -50,3 +50,8 @@ Decisions for `history-scd`: only Type 1 and Type 2 are modelled (Types 3 to 6 a
 ## Decisions for `layers` (built)
 - Medallion names are a toggle inside section 1, not a separate section.
 - Section 3 was reworked into six changes (two loud, two silent, two harmless). The student predicts what happens and where the edit goes; a graph shows the effect in a one-script and in a layered design. No SQL is simulated.
+
+## Decisions for `elt-and-cleaning` (built)
+- The "quarantine or drop" comparison is a toggle inside the cleaning lab (section 3), not a separate section.
+- Cleaning is a fixed rule table, not real SQL. For the negative quantity, "fix as a return" and "quarantine" are both sound; "drop" is marked as changing the numbers.
+- Rule change in section 2: the source keeps only the latest day, so ETL can rebuild 1 of 3 days and ELT all 3.
