@@ -18,7 +18,9 @@ LAB.addTerms("en", {
   dependency: "dependency",
   dependencyGraph: "dependency graph",
   upstreamModels: "upstream models",
-  downstreamModels: "downstream models"
+  downstreamModels: "downstream models",
+  violatingRows: "violating rows",
+  severity: "severity"
 });
 LAB.addTerms("sk", {
   rowStore: "riadkové úložisko",        /* confirmed */
@@ -34,5 +36,7 @@ LAB.addTerms("sk", {
   dependency: "závislosť",              /* provisional */
   dependencyGraph: "graf závislostí",   /* provisional */
   upstreamModels: "vstupné modely",     /* provisional */
-  downstreamModels: "následné modely"   /* provisional */
+  downstreamModels: "následné modely",  /* provisional */
+  violatingRows: "porušujúce riadky",   /* provisional */
+  severity: "závažnosť"                 /* provisional */
 });
