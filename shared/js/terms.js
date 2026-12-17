@@ -20,7 +20,9 @@ LAB.addTerms("en", {
   upstreamModels: "upstream models",
   downstreamModels: "downstream models",
   violatingRows: "violating rows",
-  severity: "severity"
+  severity: "severity",
+  cdc: "change data capture (CDC)",
+  lookback: "lookback window"
 });
 LAB.addTerms("sk", {
   rowStore: "riadkové úložisko",        /* confirmed */
@@ -38,5 +40,7 @@ LAB.addTerms("sk", {
   upstreamModels: "vstupné modely",     /* provisional */
   downstreamModels: "následné modely",  /* provisional */
   violatingRows: "porušujúce riadky",   /* provisional */
-  severity: "závažnosť"                 /* provisional */
+  severity: "závažnosť",                /* provisional */
+  cdc: "zachytávanie zmien (CDC)",      /* provisional */
+  lookback: "okno spätného čítania"     /* provisional */
 });
