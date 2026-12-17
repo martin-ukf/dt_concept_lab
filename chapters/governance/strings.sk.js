@@ -1,0 +1,55 @@
+/* Reťazce kapitoly „governance“ (slovensky). */
+LAB.addStrings("sk", {
+  title: "Správa dát a osobné údaje",
+  h1: "Správa dát a osobné údaje",
+  lead: "Každý stĺpec má vlastníka, citlivosť a životnosť a pipeline musí rešpektovať všetky tri. Táto stránka sa venuje tomu, ako sa stĺpce klasifikujú, ako sa klasifikácia šíri do každého reportu z nich zloženého a prečo vymazanie údajov osoby znamená nájsť každú kópiu.",
+  model: "Každý stĺpec má vlastníka, citlivosť a životnosť a pipeline ich musí rešpektovať.",
+
+  s1t: "Klasifikujte stĺpce",
+  s1i: "Tri úrovne: verejné (smie ich vidieť ktokoľvek), interné (len zamestnanci) a osobné (identifikujú osobu alebo sa dajú s osobou spojiť). Vyberte úroveň pre každý stĺpec.",
+  lv_public: "Verejné", lv_internal: "Interné", lv_personal: "Osobné",
+  c_product_category: "product_category", c_country: "country", c_order_total: "order_total", c_customer_id: "customer_id", c_email: "email", c_birth_date: "birth_date", c_ip_address: "ip_address", c_notes: "notes",
+  e_product_category: "Kategória produktu nič nehovorí o osobe.",
+  e_country: "Samotná krajina nikoho neidentifikuje, ale nie je ani pre verejnosť.",
+  e_order_total: "Samotná suma nie je osobná. Vedľa id zákazníka sa stane osobnou, čo je zmyslom ďalšej sekcie.",
+  e_customer_id: "Identifikuje osobu vo vašich systémoch, takže je osobné, aj keď je to len číslo.",
+  e_email: "Identifikuje osobu priamo.",
+  e_birth_date: "Je osobný a v kombinácii s inými stĺpcami zužuje, kto niekto je.",
+  e_ip_address: "Dá sa spojiť s osobou alebo domácnosťou.",
+  e_notes: "Voľný text môže obsahovať čokoľvek. Považujte ho za osobný, kým neviete, že nie je.",
+  right: "Správne.", wrong: "Nie celkom. Úroveň je: {c}.",
+  retry: "Skúsiť znova",
+
+  s2t: "Report zdedí najvyššiu úroveň",
+  s2i: "Report preberá najvyššiu citlivosť stĺpcov, ktoré používa. Postavte ho: vyberte stĺpce a ako sa s každým zaobchádza, a pozrite, kto ho smie otvoriť. Keep nechá stĺpec tak, hash ho nahradí kódom a drop ho odstráni.",
+  tr_none: "nepoužité", tr_keep: "keep", tr_hash: "hash", tr_drop: "drop",
+  rowH: "Stĺpec",
+  lvlL: "Report je",
+  whoL: "Kto ho smie otvoriť",
+  r_partner: "Externý partner", r_marketing: "Marketing", r_analyst: "Analytik",
+  hashWarn: "Hash nahradí hodnotu kódom, ale kód stále ukazuje na jednu osobu, takže stĺpec je stále osobný.",
+  n2: "Zahodenie stĺpca je jediné zaobchádzanie, ktoré tu zníži úroveň. Pridanie jedného osobného stĺpca do reportu urobí osobným celý report.",
+
+  s3t: "Vymažte údaje jednej osoby",
+  s3i: "Zákazník žiada vymazanie. Jeho údaje sú na šiestich miestach. Vymažte ich ručne tam, kde vyberiete, a rozhodnite, či nočné prebudovanie prebehlo. Prebudované tabuľky sa vytvárajú zo surových dát, takže ich nasledujú. Ostatné kópie nie.",
+  pl_raw: "Surové tabuľky (zdroj pravdy)", pl_staging: "Staging tabuľky (prebudované cez noc)", pl_marts: "Marty (prebudované cez noc)", pl_features: "Feature tabuľka uložená pre model", pl_backup: "Záloha", pl_export: "CSV exportované na zdieľaný disk",
+  delH: "Vymazať ručne", rebL: "Nočné prebudovanie prebehlo",
+  remL: "Kópie, ktoré stále držia údaje",
+  remNone: "Žiadne. Údaje zmizli zo všetkých miest.",
+  remPT: "Odhadnite a pozrite",
+  remQ: "Surové dáta sú vymazané a nočné prebudovanie prebehne. Koľko kópií stále drží údaje?",
+  remE: "Staging tabuľky a marty sa prebudujú zo surových dát, takže sú čisté. Uložená feature tabuľka, záloha a exportovaný súbor sú samostatné kópie a údaje si držia.",
+  wrongN: "Nie celkom. Odpoveď je {c}.",
+  n3: "Vymazanie je hon na kópie. Lineage ukáže, čo je postavené zo surových dát. Zálohy potrebujú vlastnú retenciu, aby vypršali.",
+
+  s4t: "Skontrolujte sa",
+  qs: [
+    {q: "Prečo je id zákazníka osobný stĺpec?", o: ["Identifikuje osobu vo vašich systémoch", "Je dlhé", "Je to číslo", "Je uložené vo vrstve staging"], a: 0, x: "Ak sa hodnota dá spojiť s osobou, sú to osobné údaje, aj keď vyzerá ako neškodné číslo."},
+    {q: "Report používa desať interných stĺpcov a jeden osobný. Aká je jeho úroveň?", o: ["Osobná", "Interná", "Verejná", "Priemer úrovní"], a: 0, x: "Report preberá najvyššiu úroveň ktoréhokoľvek stĺpca, ktorý používa."},
+    {q: "Urobí hashovanie emailovej adresy údaj anonymným?", o: ["Nie, hash stále ukazuje na jednu osobu a dá sa spojiť", "Áno, pôvodná hodnota je preč", "Áno, ak je hash dlhý", "Len v marte"], a: 0, x: "Hash je stály kód pre tú istú osobu. Znižuje riziko, ale údaje neanonymizuje."},
+    {q: "Vymažete zákazníka zo surových tabuliek. Ktorú kópiu vyčistí nočné prebudovanie?", o: ["Staging tabuľku prebudovanú zo surových dát", "Zálohu", "CSV na zdieľanom disku", "Uloženú feature tabuľku"], a: 0, x: "Vymazanie v surových dátach nasledujú len tabuľky vytvorené zo surových dát."},
+    {q: "Prečo zálohy potrebujú retenčnú dobu?", o: ["Držia kópie vymazaných údajov, takže musia vypršať, aby vymazanie malo plný účinok", "Sú príliš veľké", "Sú vždy verejné", "Retencia ich zrýchli"], a: 0, x: "Bez vypršania by záloha držala údaje vymazanej osoby naveky."}
+  ],
+  brT: "Vo vašich nástrojoch",
+  brP: "Dátový katalóg ukladá vlastníkov a štítky citlivosti a dbt umožňuje pridať stĺpcom značky <code>meta</code>. Sklady ponúkajú maskovanie stĺpcov a politiky prístupu na úrovni riadkov. Pri vymazaní sa žiadosť musí vysledovať cez lineage ku každej kópii, vrátane tých mimo skladu. Táto kapitola je o myšlienkach a nie je právnou radou."
+});

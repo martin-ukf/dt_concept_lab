@@ -1,0 +1,55 @@
+/* Strings for the "governance" chapter (English). */
+LAB.addStrings("en", {
+  title: "Governance and personal data",
+  h1: "Governance and personal data",
+  lead: "Every column has an owner, a sensitivity and a lifetime, and the pipeline has to respect all three. This page covers how columns are classified, how that classification spreads to every report built from them, and why deleting a person's data means finding every copy.",
+  model: "Every column has an owner, a sensitivity and a lifetime, and the pipeline must respect them.",
+
+  s1t: "Classify the columns",
+  s1i: "Three levels: public (anyone may see it), internal (staff only) and personal (it identifies or can be linked to a person). Choose a level for each column.",
+  lv_public: "Public", lv_internal: "Internal", lv_personal: "Personal",
+  c_product_category: "product_category", c_country: "country", c_order_total: "order_total", c_customer_id: "customer_id", c_email: "email", c_birth_date: "birth_date", c_ip_address: "ip_address", c_notes: "notes",
+  e_product_category: "A product category says nothing about a person.",
+  e_country: "A country alone does not identify anyone, but it is not for the public either.",
+  e_order_total: "An amount alone is not personal. Next to a customer id it becomes personal, which is the point of the next section.",
+  e_customer_id: "It identifies a person within your systems, so it is personal even though it is only a number.",
+  e_email: "It identifies a person directly.",
+  e_birth_date: "It is personal, and combined with other columns it narrows down who someone is.",
+  e_ip_address: "It can be linked to a person or a household.",
+  e_notes: "Free text can hold anything. Treat it as personal until you know it does not.",
+  right: "Correct.", wrong: "Not quite. The level is: {c}.",
+  retry: "Try again",
+
+  s2t: "A report inherits the highest level",
+  s2i: "A report takes the highest sensitivity of the columns it uses. Build one: choose the columns and how each is treated, and see who may open it. Keep leaves the column as it is, hash replaces it with a code, and drop removes it.",
+  tr_none: "not used", tr_keep: "keep", tr_hash: "hash", tr_drop: "drop",
+  rowH: "Column",
+  lvlL: "The report is",
+  whoL: "Who may open it",
+  r_partner: "External partner", r_marketing: "Marketing", r_analyst: "Analyst",
+  hashWarn: "Hashing replaces the value with a code, but the code still points to one person, so the column is still personal.",
+  n2: "Dropping a column is the only treatment here that lowers the level. Adding one personal column to a report makes the whole report personal.",
+
+  s3t: "Delete one person's data",
+  s3i: "A customer asks to be deleted. Their data is in six places. Delete it by hand where you choose, and decide whether the nightly rebuild has run. Rebuilt tables are recreated from the raw data, so they follow it. The other copies do not.",
+  pl_raw: "Raw tables (the source of truth)", pl_staging: "Staging tables (rebuilt nightly)", pl_marts: "Marts (rebuilt nightly)", pl_features: "A feature table saved for a model", pl_backup: "A backup", pl_export: "A CSV exported to a shared drive",
+  delH: "Delete by hand", rebL: "The nightly rebuild has run",
+  remL: "Copies still holding the data",
+  remNone: "None. The data is gone from every place.",
+  remPT: "Predict, then see",
+  remQ: "The raw data is deleted and the nightly rebuild runs. How many copies still hold the data?",
+  remE: "The staging tables and the marts are rebuilt from raw, so they are clean. The saved feature table, the backup and the exported file are separate copies and keep the data.",
+  wrongN: "Not quite. The answer is {c}.",
+  n3: "A deletion is a hunt for copies. Lineage shows what is built from the raw data. Backups need their own retention, so they expire.",
+
+  s4t: "Check yourself",
+  qs: [
+    {q: "Why is a customer id a personal column?", o: ["It identifies a person within your systems", "It is long", "It is a number", "It is stored in the staging layer"], a: 0, x: "If a value can be linked to a person, it is personal data, even when it looks like a harmless number."},
+    {q: "A report uses ten internal columns and one personal column. What is its level?", o: ["Personal", "Internal", "Public", "An average of the levels"], a: 0, x: "A report takes the highest level of any column it uses."},
+    {q: "Does hashing an email address make it anonymous?", o: ["No, the hash still points to one person and can be linked", "Yes, the original value is gone", "Yes, if the hash is long", "Only in a mart"], a: 0, x: "A hash is a stable code for the same person. It lowers the risk but does not make the data anonymous."},
+    {q: "You delete a customer from the raw tables. Which copy is cleaned by the nightly rebuild?", o: ["A staging table rebuilt from raw", "A backup", "A CSV on a shared drive", "A saved feature table"], a: 0, x: "Only tables recreated from the raw data follow a deletion in raw."},
+    {q: "Why do backups need a retention period?", o: ["They keep copies of deleted data, so they must expire for a deletion to take full effect", "They are too large", "They are always public", "Retention makes them faster"], a: 0, x: "Without an expiry, a backup would keep a deleted person's data forever."}
+  ],
+  brT: "In your tools",
+  brP: "A data catalog stores owners and sensitivity labels, and dbt lets you add <code>meta</code> tags to columns. Warehouses offer column masking and row-level access policies. For erasure, a deletion request must be traced through lineage to every copy, including the ones outside the warehouse. This chapter is about the ideas and is not legal advice."
+});

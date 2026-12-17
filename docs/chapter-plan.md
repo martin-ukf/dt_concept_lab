@@ -89,3 +89,9 @@ Decisions for `history-scd`: only Type 1 and Type 2 are modelled (Types 3 to 6 a
 
 ## Decisions for `lineage` (built)
 - Column-level graph over a small dbt-style project. Section 2 (impact of a change) and section 3 (model-level versus column-level) are kept separate, because the over-reporting contrast is the lesson.
+
+## Decisions for the four optional chapters (built)
+- `semantic-layer`: three sections (one word with several definitions; define once and see drift; ratio metrics cannot be averaged).
+- `observability`: which check sees which incident (usual tests versus monitors), freshness against a promise, and alert thresholds on a series with a weekly pattern.
+- `governance`: classify columns, a report inherits the highest sensitivity (hashing does not make data anonymous), and erasure across six copies. Not legal advice.
+- `file-formats-partitioning`: row versus columnar, partition key that matches the filter, and partitions that are too fine.
